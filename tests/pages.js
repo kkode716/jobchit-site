@@ -27,6 +27,7 @@ export const PAGES = [
   '/templates/change-order-plumbers/',
   '/templates/estimate-plumbers/',
   '/templates/change-order-fencing/',
+  '/templates/estimate-fencing/',
   '/state-rules/california/',
   '/state-rules/virginia/',
   '/privacy/',

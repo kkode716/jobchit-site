@@ -120,4 +120,9 @@ export default [
     name: 'Change order for fencing',
     summary: 'For a moved fence line, an extra gate or rock hit while digging: linear feet, material and height, posts and footings, gates, old fence removal, the price change and both signatures.',
   },
+  {
+    slug: 'estimate-fencing',
+    name: 'Estimate for fencing',
+    summary: 'Linear feet, material and height, posts and footings, gates, slope or rock, property line and utility locate, old fence removal, line items and total, with a line to sign.',
+  },
 ];
