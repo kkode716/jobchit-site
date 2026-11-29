@@ -32,6 +32,7 @@ Feature: Free templates
       | Estimate for plumbers         |
       | Change order for fencing      |
       | Estimate for fencing          |
+      | Change order for tile         |
 
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
@@ -70,3 +71,4 @@ Feature: Free templates
       | the plumbing estimate             | /templates/estimate-plumbers/         | Estimate for plumbers         |
       | the fencing change order          | /templates/change-order-fencing/      | Change order for fencing      |
       | the fencing estimate              | /templates/estimate-fencing/          | Estimate for fencing          |
+      | the tile change order             | /templates/change-order-tile/         | Change order for tile         |
