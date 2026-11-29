@@ -125,4 +125,9 @@ export default [
     name: 'Estimate for fencing',
     summary: 'Linear feet, material and height, posts and footings, gates, slope or rock, property line and utility locate, old fence removal, line items and total, with a line to sign.',
   },
+  {
+    slug: 'change-order-tile',
+    name: 'Change order for tile',
+    summary: 'For a bigger area, a new pattern or a bad subfloor under the old tile: square feet, tile and layout, leveling and backer board, waterproofing, grout and trim, the price change and both signatures.',
+  },
 ];
