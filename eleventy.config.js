@@ -12,6 +12,18 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection('sitemap', (api) =>
     api.getAll().filter((p) => p.outputPath?.endsWith('.html') && !p.data.draft && !p.data.noindex),
   );
+  // Related forms for a template page: the other kind of form for the same trade, then every other form of the same kind.
+  // Built from src/_data/templates.js, so a new template links in and out without touching any page.
+  eleventyConfig.addFilter('relatedTemplates', (templates, slug) => {
+    const kind = (s) => (s.startsWith('change-order') ? 'change-order' : 'estimate');
+    const trade = (s) => s.replace(/^(change-order|estimate)-?/, '');
+    const mine = kind(slug);
+    const other = mine === 'change-order' ? 'estimate' : 'change-order';
+    const pair = templates.find((t) => kind(t.slug) === other && trade(t.slug) === trade(slug))
+      || (mine === 'change-order' ? templates.find((t) => t.slug === 'estimate') : undefined);
+    const others = templates.filter((t) => t.slug !== slug && kind(t.slug) === mine);
+    return { pair, others, kind: mine };
+  });
   eleventyConfig.addCollection('stateRules', (api) => api.getFilteredByGlob('src/state-rules/*.njk'));
 }
 
