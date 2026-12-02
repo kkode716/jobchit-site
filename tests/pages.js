@@ -30,6 +30,7 @@ export const PAGES = [
   '/templates/estimate-fencing/',
   '/templates/change-order-tile/',
   '/templates/estimate-tile/',
+  '/templates/change-order-siding/',
   '/state-rules/california/',
   '/state-rules/virginia/',
   '/privacy/',

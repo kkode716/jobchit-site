@@ -135,4 +135,9 @@ export default [
     name: 'Estimate for tile',
     summary: 'Floor, wall and shower square feet, tile and layout, subfloor prep, backer board and waterproofing, grout and trim, old tile removal, line items and total, with a line to sign.',
   },
+  {
+    slug: 'change-order-siding',
+    name: 'Change order for siding',
+    summary: 'For rotten sheathing behind the old siding, a new product or color, or extra walls: squares, siding and color, house wrap, trim, soffit and fascia, flashing, the price change and both signatures.',
+  },
 ];
