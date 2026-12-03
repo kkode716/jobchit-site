@@ -140,4 +140,9 @@ export default [
     name: 'Change order for siding',
     summary: 'For rotten sheathing behind the old siding, a new product or color, or extra walls: squares, siding and color, house wrap, trim, soffit and fascia, flashing, the price change and both signatures.',
   },
+  {
+    slug: 'estimate-siding',
+    name: 'Estimate for siding',
+    summary: 'Wall area in squares, siding, profile and color, house wrap, trim and corners, soffit and fascia, flashing, stories and access, old siding removal, line items and total, with a line to sign.',
+  },
 ];
