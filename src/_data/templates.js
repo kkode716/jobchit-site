@@ -144,5 +144,9 @@ export default [
     slug: 'estimate-siding',
     name: 'Estimate for siding',
     summary: 'Wall area in squares, siding, profile and color, house wrap, trim and corners, soffit and fascia, flashing, stories and access, old siding removal, line items and total, with a line to sign.',
+  },  {
+    slug: 'change-order-landscaping',
+    name: 'Change order for landscaping',
+    summary: 'For more yard, a swapped plant or rock hit while digging: area, plants, sod or seed, mulch and stone, grading, irrigation, hardscape, the price change and both signatures.',
   },
 ];

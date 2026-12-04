@@ -32,6 +32,7 @@ export const PAGES = [
   '/templates/estimate-tile/',
   '/templates/change-order-siding/',
   '/templates/estimate-siding/',
+  '/templates/change-order-landscaping/',
   '/state-rules/california/',
   '/state-rules/virginia/',
   '/privacy/',
