@@ -36,6 +36,7 @@ Feature: Free templates
       | Estimate for tile             |
       | Change order for siding       |
       | Estimate for siding           |
+      | Change order for landscaping  |
 
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
@@ -78,3 +79,4 @@ Feature: Free templates
       | the tile estimate                 | /templates/estimate-tile/             | Estimate for tile             |
       | the siding change order           | /templates/change-order-siding/       | Change order for siding       |
       | the siding estimate               | /templates/estimate-siding/           | Estimate for siding           |
+      | the landscaping change order      | /templates/change-order-landscaping/  | Change order for landscaping  |
