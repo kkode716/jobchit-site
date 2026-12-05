@@ -37,6 +37,7 @@ Feature: Free templates
       | Change order for siding       |
       | Estimate for siding           |
       | Change order for landscaping  |
+      | Change order for drywall      |
 
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
@@ -80,3 +81,4 @@ Feature: Free templates
       | the siding change order           | /templates/change-order-siding/       | Change order for siding       |
       | the siding estimate               | /templates/estimate-siding/           | Estimate for siding           |
       | the landscaping change order      | /templates/change-order-landscaping/  | Change order for landscaping  |
+      | the drywall change order          | /templates/change-order-drywall/      | Change order for drywall      |
