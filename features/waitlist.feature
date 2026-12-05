@@ -26,3 +26,33 @@ Feature: Join the waitlist
     Given JavaScript is off
     And I open "/"
     Then I can open the form on Tally
+
+  Scenario Outline: Every kind of page points to the waitlist, at the top and at the end
+    Given I am on a phone
+    And I open "<path>"
+    Then the page has one h1
+    And the header has a waitlist link
+    And the page ends with a waitlist link
+
+    Examples:
+      | path                                |
+      | /                                   |
+      | /pricing/                           |
+      | /templates/                         |
+      | /templates/change-order-roofing/    |
+      | /templates/estimate-tile/           |
+      | /state-rules/california/            |
+      | /state-rules/virginia/              |
+      | /privacy/                           |
+      | /404.html                           |
+
+  Scenario Outline: The waitlist link sits next to the free download, which stays free
+    Given I open "<path>"
+    Then the waitlist link sits right under the download buttons
+    And the page asks for no sign-in or email
+
+    Examples:
+      | path                                |
+      | /templates/change-order-remodelers/ |
+      | /templates/estimate/                |
+      | /templates/estimate-siding/         |

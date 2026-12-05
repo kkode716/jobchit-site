@@ -40,7 +40,7 @@
     </nav>
     <div class="nav__right">
       <a class="nav__small" href="/templates/">Templates</a>
-      <a class="jc-btn jc-btn--primary" href="/#waitlist">Join the waitlist</a>
+      <a class="jc-btn jc-btn--primary nav__cta" href="/#waitlist">Join <span class="nav__opt">the </span>waitlist</a>
     </div>
   </div>
 </header>
@@ -58,6 +58,17 @@
 </section>
 {%- endif %}
 {{ content | safe }}
+{%- if not hasEndCta %}
+<section class="final" aria-labelledby="h-cta-end">
+  <div class="wrap">
+    <h2 id="h-cta-end" class="h2">Want Jobchit on your phone?</h2>
+    <p class="lead">It’s still being built. Join the waitlist and we’ll email you when the 14-day trial opens. The templates stay free.</p>
+    <div class="ctas">
+      <a class="jc-btn jc-btn--primary" href="/#waitlist">Join the waitlist</a>
+    </div>
+  </div>
+</section>
+{%- endif %}
 </main>
 <footer class="wrap foot">
   <a class="logo logo--sm" href="/">{% set size = 22 %}{% include "logo.njk" %}Jobchit</a>
