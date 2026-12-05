@@ -149,4 +149,9 @@ export default [
     name: 'Change order for landscaping',
     summary: 'For more yard, a swapped plant or rock hit while digging: area, plants, sod or seed, mulch and stone, grading, irrigation, hardscape, the price change and both signatures.',
   },
+  {
+    slug: 'change-order-drywall',
+    name: 'Change order for drywall',
+    summary: 'For extra walls, a different board or water damage found behind the old one: area, board type, finish level, texture, patches, hidden damage, the price change and both signatures.',
+  },
 ];
