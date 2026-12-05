@@ -72,6 +72,36 @@ Then('I can open the form on Tally', async ({ ctx }) => {
   await expect(ctx.page.locator('section#waitlist').getByRole('link', { name: 'Open it on Tally' })).toHaveAttribute('href', 'https://tally.so/r/Nqr5NB');
 });
 
+const WAITLIST_HREF = /(\/#waitlist|^https:\/\/tally\.so\/r\/Nqr5NB)$/;
+
+Given('I am on a phone', async ({ ctx }) => {
+  await ctx.page.setViewportSize({ width: 375, height: 812 });
+});
+
+Then('the page has one h1', async ({ ctx }) => {
+  await expect(ctx.page.locator('h1')).toHaveCount(1);
+});
+
+Then('the header has a waitlist link', async ({ ctx }) => {
+  const link = ctx.page.locator('.site-head').getByRole('link', { name: /waitlist/i });
+  await expect(link).toBeVisible();
+  await expect(link).toBeInViewport();
+  await expect(link).toHaveAttribute('href', WAITLIST_HREF);
+});
+
+Then('the page ends with a waitlist link', async ({ ctx }) => {
+  const last = ctx.page.locator('main > :last-child');
+  const link = last.getByRole('link', { name: /waitlist|open it on tally/i }).first();
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', WAITLIST_HREF);
+});
+
+Then('the waitlist link sits right under the download buttons', async ({ ctx }) => {
+  const link = ctx.page.locator('.tpl-actions + .tpl-cta').getByRole('link', { name: 'Join the waitlist' });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', WAITLIST_HREF);
+});
+
 // Templates
 
 Then('the template search listings use forms and keep their headings', async ({ request }) => {
