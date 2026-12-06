@@ -34,6 +34,7 @@ export const PAGES = [
   '/templates/estimate-siding/',
   '/templates/change-order-landscaping/',
   '/templates/change-order-drywall/',
+  '/templates/estimate-drywall/',
   '/state-rules/california/',
   '/state-rules/virginia/',
   '/privacy/',
