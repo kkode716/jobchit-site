@@ -154,4 +154,9 @@ export default [
     name: 'Change order for drywall',
     summary: 'For extra walls, a different board or water damage found behind the old one: area, board type, finish level, texture, patches, hidden damage, the price change and both signatures.',
   },
+  {
+    slug: 'estimate-drywall',
+    name: 'Estimate for drywall',
+    summary: 'Wall and ceiling area by room, board type and thickness, sheet count, finish level, texture, corner bead, ceiling height and access, tear-out and cleanup, line items and total, with a line to sign.',
+  },
 ];
