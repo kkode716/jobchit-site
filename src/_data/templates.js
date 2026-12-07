@@ -159,4 +159,9 @@ export default [
     name: 'Estimate for drywall',
     summary: 'Wall and ceiling area by room, board type and thickness, sheet count, finish level, texture, corner bead, ceiling height and access, tear-out and cleanup, line items and total, with a line to sign.',
   },
+  {
+    slug: 'change-order-windows-doors',
+    name: 'Change order for windows and doors',
+    summary: 'For an extra window, a different door or rot found around the old frame: opening size, unit type, frame, glass, install type, flashing, hidden damage, the price change and both signatures.',
+  },
 ];

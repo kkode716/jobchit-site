@@ -39,6 +39,7 @@ Feature: Free templates
       | Change order for landscaping  |
       | Change order for drywall      |
       | Estimate for drywall          |
+      | Change order for windows and doors |
 
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
@@ -84,3 +85,4 @@ Feature: Free templates
       | the landscaping change order      | /templates/change-order-landscaping/  | Change order for landscaping  |
       | the drywall change order          | /templates/change-order-drywall/      | Change order for drywall      |
       | the drywall estimate              | /templates/estimate-drywall/          | Estimate for drywall          |
+      | the windows and doors change order | /templates/change-order-windows-doors/ | Change order for windows and doors |
