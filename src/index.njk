@@ -1,6 +1,5 @@
 ---
 layout: base.njk
-hasEndCta: true
 title: Jobchit, estimates and signed change orders
 description: Estimates and signed change orders for small remodelers and handymen, on your phone. Join the waitlist or print a free template.
 hero: hero-home.njk
@@ -13,6 +12,8 @@ bodyClass: lp-home
     {% include "shot-phone.njk" %}
   </div>
 </div>
+
+{% include "waitlist.njk" %}
 
 <section id="how" class="wrap sec" aria-labelledby="h-why">
   <h2 id="h-why" class="h2" data-reveal="up">Everything between the estimate and the final bill</h2>
@@ -89,4 +90,3 @@ bodyClass: lp-home
   </div>
 </section>
 
-{% include "waitlist.njk" %}
