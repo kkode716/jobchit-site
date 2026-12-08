@@ -6,6 +6,7 @@ const FOOTER = 'General information, not legal advice. Check with your state lic
 const PAGES = {
   'state-rules/california/index.html': /^https:\/\/leginfo\.legislature\.ca\.gov\/faces\/codes_displaySection\.xhtml\?lawCode=BPC&amp;sectionNum=7159(\.10)?$/,
   'state-rules/virginia/index.html': /^https:\/\/law\.lis\.virginia\.gov\/(admincode\/title18\/agency50\/chapter22\/section260|vacode\/title54\.1\/chapter11\/section54\.1-1100)\/$/,
+  'state-rules/new-york/index.html': /^https:\/\/www\.nysenate\.gov\/legislation\/laws\/GBS\/(770|771)$/,
 };
 
 for (const [page, official] of Object.entries(PAGES)) {
