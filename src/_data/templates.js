@@ -164,4 +164,9 @@ export default [
     name: 'Change order for windows and doors',
     summary: 'For an extra window, a different door or rot found around the old frame: opening size, unit type, frame, glass, install type, flashing, hidden damage, the price change and both signatures.',
   },
+  {
+    slug: 'estimate-windows-doors',
+    name: 'Estimate for windows and doors',
+    summary: 'Openings and rough sizes, unit type, frame, glass, insert or full-frame install, trim and flashing, hardware and door swing, lead time, line items and total, with a line to sign.',
+  },
 ];

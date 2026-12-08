@@ -36,6 +36,7 @@ export const PAGES = [
   '/templates/change-order-drywall/',
   '/templates/estimate-drywall/',
   '/templates/change-order-windows-doors/',
+  '/templates/estimate-windows-doors/',
   '/state-rules/california/',
   '/state-rules/virginia/',
   '/privacy/',
