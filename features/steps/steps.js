@@ -222,9 +222,14 @@ Then('the template search listings use forms and keep their headings', async ({ 
       const response = await request.get(`${origin}${prefix}templates/${slug}/`);
       expect(response.status()).toBe(200);
       const html = await response.text();
-      if (slug === 'estimate-hvac') {
-        expect(html).toContain('<title>HVAC Estimate Template (Free Printable PDF) | Jobchit</title>');
-        expect(html).toContain('<h1 id="h1" class="h1">HVAC Estimate Template (Free Printable PDF)</h1>');
+      // Search-tuned pages (JOB-46, JOB-47) carry their own title and heading.
+      const tuned = {
+        'estimate-hvac': ['HVAC Estimate Template &amp; Form (Free PDF, Print) | Jobchit', 'HVAC estimate template (free form)'],
+        'change-order-electricians': ['Electrician Change Order Form &amp; Template (Free PDF, Print) | Jobchit', 'Electrician change order form (free template)'],
+      }[slug];
+      if (tuned) {
+        expect(html).toContain(`<title>${tuned[0]}</title>`);
+        expect(html).toContain(`<h1 id="h1" class="h1">${tuned[1]}</h1>`);
         continue;
       }
       expect(html, `${prefix}${slug} title`).toMatch(/<title>(?:Change order|Estimate) form\b/);
