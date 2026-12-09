@@ -9,6 +9,13 @@ Feature: State requirement pages
     And I see the date it was last verified
     And the page ends with the footer "General information, not legal advice. Check with your state licensing board or a lawyer."
 
+  Scenario: The New York page shows its sources and the fixed footer
+    Given I open "/state-rules/new-york/"
+    Then I see the statute quoted with "Every home improvement contract subject to the provisions of this article, and all amendments thereto, shall be evidenced by a writing and shall be signed by all the parties to the contract."
+    And I see a link to the official source on "www.nysenate.gov"
+    And I see the date it was last verified
+    And the page ends with the footer "General information, not legal advice. Check with your state licensing board or a lawyer."
+
   Scenario: The Virginia page shows its source and the fixed footer
     Given I open "/state-rules/virginia/"
     Then I see the statute quoted with "Failure to obtain written change orders, which are signed by both the consumer and the licensee or the licensee's agent, to an already existing contract."

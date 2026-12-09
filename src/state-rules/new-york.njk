@@ -1,0 +1,43 @@
+---
+layout: base.njk
+state: New York
+permalink: /state-rules/new-york/
+title: New York home improvement contract rules, quoted from the statute | Jobchit
+description: What New York General Business Law section 771 says about written, signed home improvement contracts and amendments, quoted word for word.
+heading: "New York: contracts and amendments in writing, signed by all parties"
+sub: What the General Business Law says about written home improvement contracts and their amendments, and which contracts it covers.
+---
+<div class="wrap sec sec--tight rule">
+  <article class="rule__body" aria-labelledby="h-plain">
+    <p class="rule__verified">Verified on <time datetime="{{ newyork.verified }}">{{ newyork.verifiedText }}</time> against the official text on nysenate.gov.</p>
+
+    <h2 id="h-plain" class="h2 h2--sm">In plain words</h2>
+    <ul class="rule__summary">
+      <li>General Business Law § 771 says a home improvement contract, and all amendments to it, is to be evidenced by a writing signed by all the parties. It does not use the words "change order"; its text on amendments is the closest match.</li>
+      <li>The writing is to describe the work, the materials (with make and model) and the agreed price, be legible and in plain English, and be given to the owner, signed by the contractor, before any work is done.</li>
+      <li>Section 770 sets the scope: an agreement for home improvement between a contractor and an owner where the aggregate contract price exceeds five hundred dollars.</li>
+      <li>The New York Attorney General's fact sheet says the same in plain terms: "Home improvement contracts must be in writing, legible and in plain English."</li>
+      <li>Section 771 lists more required contents, such as dates, lien and cancellation notices and insurance disclosure. Read the full text at the links below.</li>
+    </ul>
+
+    {%- for section in newyork.sections %}
+    <section class="rule__section" aria-labelledby="h-{{ section.id }}">
+      <h2 id="h-{{ section.id }}" class="h2 h2--sm">{{ section.title }}</h2>
+      {%- for quote in section.quotes %}
+      <figure class="rule__quote">
+        <blockquote cite="{{ section.url }}"><p>{{ quote.text }}</p></blockquote>
+        <figcaption>{{ section.name }}, {{ quote.cite }}</figcaption>
+      </figure>
+      {%- endfor %}
+      <p class="rule__source">Source: <a href="{{ section.url }}">{{ section.linkText }}</a>. {{ section.history }}</p>
+    </section>
+    {%- endfor %}
+
+    <section class="rule__section" aria-labelledby="h-ag">
+      <h2 id="h-ag" class="h2 h2--sm">Attorney General guidance</h2>
+      <p class="rule__source">Source: <a href="https://ag.ny.gov/home-improvement-fact-sheet">Home Improvement Fact Sheet on ag.ny.gov</a>. The page says it "applies to most types of improvements costing more than $500 purchased by homeowners, co-ops owners and tenants." It is a plain-language summary and says nothing about amending a contract.</p>
+    </section>
+
+    <p class="rule-footer">General information, not legal advice. Check with your state licensing board or a lawyer.</p>
+  </article>
+</div>

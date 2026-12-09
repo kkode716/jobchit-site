@@ -59,6 +59,7 @@ Feature: Join the waitlist
       | /templates/estimate-tile/           |
       | /state-rules/california/            |
       | /state-rules/virginia/              |
+      | /state-rules/new-york/              |
       | /privacy/                           |
       | /404.html                           |
 
