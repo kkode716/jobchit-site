@@ -6,9 +6,10 @@ hasEndCta: true
 <div class="wrap sec sec--tight tpl-page">
   <div class="tpl-actions">
     <button type="button" class="jc-btn jc-btn--primary" data-print hidden><svg class="jc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg>Print</button>
-    <a class="jc-btn" href="/templates/{{ slug }}.pdf"><svg class="jc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+    <a class="jc-btn" href="/templates/{{ slug }}.pdf" download data-download><svg class="jc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
   </div>
-  <p class="tpl-cta">Free to print and download, no email needed. Want this on your phone, signed by the homeowner on the spot? <a href="/#waitlist">Join the waitlist</a>.</p>
+  <p class="tpl-cta">Free to print and download, no email needed. Want this on your phone, signed by the homeowner on the spot? <a href="{{ page.url }}#waitlist">Join the waitlist</a>.</p>
+  <p class="tpl-done" data-download-note hidden role="status">Your PDF is downloading. Next time, skip the paper: <a href="{{ page.url }}#waitlist">get Jobchit on your phone when it opens</a>.</p>
   <div class="sheet">
 {{ content | safe }}
   </div>
@@ -29,6 +30,11 @@ hasEndCta: true
       <li><a href="/templates/{{ t.slug }}/">{{ t.name }}</a></li>
       {%- endfor %}
     </ul>
-    <p class="tpl-note">Jobchit, when it opens, does this on your phone: you write the change, the customer signs with a finger, and you both get a dated PDF. <a href="/#waitlist">Join the waitlist</a>.</p>
+    <p class="tpl-note">Jobchit, when it opens, does this on your phone: you write the change, the customer signs with a finger, and you both get a dated PDF. <a href="{{ page.url }}#waitlist">Join the waitlist</a>.</p>
   </div>
 </div>
+{%- set waitlistLazy = true %}
+{%- set waitlistSource = slug %}
+{%- set waitlistHeading = "Get this form on your phone" %}
+{%- set waitlistLead = "Jobchit does this on a phone: write the change, the customer signs with a finger, you both get a dated PDF. Leave your email and we’ll write once, when the 14-day trial opens. The templates stay free." %}
+{% include "waitlist.njk" %}

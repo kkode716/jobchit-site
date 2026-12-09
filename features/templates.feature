@@ -41,6 +41,9 @@ Feature: Free templates
       | Estimate for drywall          |
       | Change order for windows and doors |
       | Estimate for windows and doors |
+      | Change order for masonry      |
+      | Change order for insulation   |
+      | Change order for gutters      |
 
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
