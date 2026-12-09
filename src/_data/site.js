@@ -4,4 +4,6 @@ export default {
   url: (process.env.SITE_URL || 'http://localhost:8080').replace(/\/$/, ''),
   // The business Gmail from TODO.md H5. Empty until it exists; the Pages workflow refuses to publish without it.
   contactEmail: process.env.CONTACT_EMAIL || '',
+  // GoatCounter site code (the part before .goatcounter.com). Empty = no analytics script is emitted.
+  goatcounterCode: process.env.GOATCOUNTER_CODE || '',
 };
