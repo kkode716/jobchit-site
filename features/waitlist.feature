@@ -18,7 +18,7 @@ Feature: Join the waitlist
 
   Scenario Outline: Template pages carry the waitlist form itself, not just a link
     Given I open "<path>"
-    When I choose "Join the waitlist" under the download buttons
+    When I choose "Join the waitlist" at the end of the template
     Then the waitlist form loads from Tally on this page
 
     Examples:
@@ -62,13 +62,59 @@ Feature: Join the waitlist
       | /privacy/                           |
       | /404.html                           |
 
-  Scenario Outline: The waitlist link sits next to the free download, which stays free
+  Scenario Outline: The waitlist box sits next to the free download, which stays free
     Given I open "<path>"
-    Then the waitlist link sits right under the download buttons
-    And the page asks for no sign-in or email
+    Then the waitlist box sits right under the download buttons
+    And the download asks for no sign-in or email
 
     Examples:
       | path                                |
       | /templates/change-order-remodelers/ |
       | /templates/estimate/                |
       | /templates/estimate-siding/         |
+
+  Scenario: Join with just an email, right under the download buttons
+    Given I open "/templates/change-order-roofing/?utm_source=reddit&utm_medium=social&utm_campaign=roofing"
+    When I join the waitlist with "pro@example.com" under the download buttons
+    Then the Tally form opens over the page with:
+      | email        | pro@example.com                  |
+      | source       | change-order-roofing             |
+      | page         | /templates/change-order-roofing/ |
+      | trade        | roofing                          |
+      | utm_source   | reddit                           |
+      | utm_medium   | social                           |
+      | utm_campaign | roofing                          |
+    When Tally says the form was sent
+    Then the box says "You’re on the list. Thanks."
+
+  Scenario: UTM tags from the landing page follow the visit to the waitlist
+    Given I open "/?utm_source=bing&utm_campaign=launch"
+    And I open "/templates/estimate/"
+    When I join the waitlist with "pro@example.com" under the download buttons
+    Then the Tally form opens over the page with:
+      | source       | estimate |
+      | utm_source   | bing     |
+      | utm_campaign | launch   |
+
+  Scenario: Join with just an email on the home page
+    Given I open "/"
+    When I join the waitlist with "pro@example.com" in the waitlist section
+    Then the Tally form opens over the page with:
+      | email  | pro@example.com |
+      | source | home            |
+      | page   | /               |
+
+  Scenario: The waitlist box works without JavaScript
+    Given JavaScript is off
+    And I open "/templates/change-order-fencing/"
+    Then without JavaScript the box opens the Tally form itself
+
+  Scenario: Clicks on a template page are counted in GoatCounter
+    Given GoatCounter is counting
+    And I open "/templates/change-order-gutters/"
+    When I click into the waitlist email
+    And I download the PDF
+    Then GoatCounter counted these events:
+      | waitlist-view  |
+      | waitlist-focus |
+      | pdf-download   |

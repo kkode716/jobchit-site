@@ -24,6 +24,8 @@ export default function (eleventyConfig) {
     const others = templates.filter((t) => t.slug !== slug && kind(t.slug) === mine);
     return { pair, others, kind: mine };
   });
+  // The trade in a template slug (change-order-roofing -> roofing); empty for the general forms.
+  eleventyConfig.addFilter('tradeOf', (slug) => slug.replace(/^(change-order|estimate)-?/, ''));
   eleventyConfig.addCollection('stateRules', (api) => api.getFilteredByGlob('src/state-rules/*.njk'));
 }
 

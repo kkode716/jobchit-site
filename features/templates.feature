@@ -48,7 +48,7 @@ Feature: Free templates
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
     Then I see the heading "<heading>"
-    And the page asks for no sign-in or email
+    And the download asks for no sign-in or email
     And I see a "Print" button
     And I see a "Download PDF" link
     And the "Download PDF" link returns a PDF
