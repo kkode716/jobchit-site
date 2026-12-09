@@ -40,6 +40,7 @@ export const PAGES = [
   '/templates/estimate-windows-doors/',
   '/state-rules/california/',
   '/state-rules/virginia/',
+  '/state-rules/new-york/',
   '/privacy/',
   '/404.html',
 ];

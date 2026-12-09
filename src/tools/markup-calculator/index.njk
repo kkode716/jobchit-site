@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 hasEndCta: true
-title: Free markup and margin calculator for contractors | Jobchit
+title: Markup vs Margin Calculator for Contractors (+ Change Order Price) | Jobchit
 description: Free markup vs margin calculator for contractors. Enter your cost and a markup or target margin to get the price, plus a change-order mode that adds labor, materials, overhead and markup. Works offline.
 heading: Markup and margin calculator for contractors
 sub: Work out the price from your cost, or price a change order and see the new contract total. It runs in your browser and nothing is saved or sent.
@@ -39,6 +39,15 @@ permalink: /tools/markup-calculator/
     <div id="c-out" class="calc__out" aria-live="polite"></div>
   </form>
   <p class="tpl-note">Put the result on a signed form: <a href="/templates/change-order-remodelers/">change-order template</a> · <a href="/templates/estimate/">estimate template</a>.</p>
+  {%- set signup = {
+    kind: "waitlist",
+    lead: "Want change orders like this signed on your customer’s phone? Get early access.",
+    button: "Join the waitlist",
+    small: "Optional. The calculator stays free. One email when it’s ready, unsubscribe anytime.",
+    done: "You’re on the list. Thanks.",
+    source: "markup-calculator"
+  } %}
+  {% include "signup.njk" %}
 </section>
 
 <section class="wrap sec sec--narrow" aria-labelledby="h-explain">

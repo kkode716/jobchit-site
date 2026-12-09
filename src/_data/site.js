@@ -6,4 +6,6 @@ export default {
   contactEmail: process.env.CONTACT_EMAIL || '',
   // GoatCounter site code (the part before .goatcounter.com). Empty = no analytics script is emitted.
   goatcounterCode: process.env.GOATCOUNTER_CODE || '',
+  // Every template as PDF and Word in one ZIP, built by scripts/pack.mjs into /downloads/.
+  packFile: 'jobchit-contractor-form-pack.zip',
 };

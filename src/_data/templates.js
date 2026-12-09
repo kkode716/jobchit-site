@@ -169,4 +169,19 @@ export default [
     name: 'Estimate for windows and doors',
     summary: 'Openings and rough sizes, unit type, frame, glass, insert or full-frame install, trim and flashing, hardware and door swing, lead time, line items and total, with a line to sign.',
   },
+  {
+    slug: 'change-order-masonry',
+    name: 'Change order for masonry',
+    summary: 'For a taller wall, a different brick or stone, a new mortar color or a bad footing found: units, square feet, mortar, footing, the price change and both signatures.',
+  },
+  {
+    slug: 'change-order-insulation',
+    name: 'Change order for insulation',
+    summary: 'For more area, a higher R-value, extra air sealing or old insulation that has to come out: square feet, material, R-value, removal, the price change and both signatures.',
+  },
+  {
+    slug: 'change-order-gutters',
+    name: 'Change order for gutters',
+    summary: 'For more linear feet, bigger gutters, extra downspouts or guards, or rotted fascia found: size, material, downspouts, fascia, the price change and both signatures.',
+  },
 ];

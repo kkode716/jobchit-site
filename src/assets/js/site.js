@@ -1,5 +1,8 @@
-// Print buttons, the pricing toggle and the landing page motion. Everything works or shows finished without this file.
+// Print buttons, the pricing toggle, the signup boxes and the landing page motion. Everything works or shows finished without this file.
 import { formatMoney, countUpValue } from './money.js';
+import { initSignup, loadTally } from './signup.js';
+
+initSignup();
 
 for (const button of document.querySelectorAll('[data-print]')) {
   button.hidden = false;
@@ -21,6 +24,31 @@ if (billing) {
     document.querySelector('[data-price]').textContent = p.price;
     document.querySelector('[data-unit]').textContent = p.unit;
     document.querySelector('[data-note]').textContent = p.note;
+  });
+}
+
+// Template pages: the waitlist form loads only when it nears the screen, so the page stays fast.
+const lazyForm = document.querySelector('iframe[data-tally-lazy]');
+if (lazyForm) {
+  const load = () => {
+    if (lazyForm.src) return;
+    loadTally().then((Tally) => Tally.loadEmbeds()).catch(() => { lazyForm.src = lazyForm.dataset.tallySrc; });
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(lazyForm);
+  } else load();
+  addEventListener('hashchange', () => { if (location.hash === '#waitlist') load(); });
+  if (location.hash === '#waitlist') load();
+}
+
+// After a download, point to the waitlist instead of letting the visit end silently.
+for (const a of document.querySelectorAll('[data-download]')) {
+  a.addEventListener('click', () => {
+    const note = document.querySelector('[data-download-note]');
+    if (note) note.hidden = false;
   });
 }
 
