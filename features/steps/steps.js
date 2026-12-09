@@ -46,6 +46,95 @@ When('I choose {string} in the hero', async ({ ctx }, name) => {
   await ctx.page.locator('.hero').getByRole('link', { name }).click();
 });
 
+When('I choose {string} at the end of the template', async ({ ctx }, name) => {
+  await ctx.page.locator('.tpl-note').getByRole('link', { name }).click();
+});
+
+// One-field signup boxes (waitlist and form pack)
+
+const BOX = { 'under the download buttons': '.tpl-actions ~ form.signup--waitlist', 'in the waitlist section': 'section#waitlist form.signup--waitlist', 'for the form pack': 'form.signup--formpack' };
+
+const joinWith = async (ctx, where, email) => {
+  const box = ctx.page.locator(BOX[where]);
+  await box.getByLabel('Email').fill(email);
+  await box.getByRole('button', { name: 'Join the waitlist' }).click();
+};
+When('I join the waitlist with {string} under the download buttons', ({ ctx }, email) => joinWith(ctx, 'under the download buttons', email));
+When('I join the waitlist with {string} in the waitlist section', ({ ctx }, email) => joinWith(ctx, 'in the waitlist section', email));
+
+When('I ask for the form pack with {string}', async ({ ctx }, email) => {
+  const box = ctx.page.locator(BOX['for the form pack']);
+  await box.getByLabel('Email').fill(email);
+  await box.getByRole('button', { name: 'Get the form pack' }).click();
+});
+
+Then('the Tally form opens over the page with:', async ({ ctx }, table) => {
+  await expect.poll(() => ctx.page.evaluate(() => window.__tallyPopup && window.__tallyPopup.id)).toBe('Nqr5NB');
+  const fields = await ctx.page.evaluate(() => window.__tallyPopup.options.hiddenFields);
+  for (const [key, value] of table.raw()) expect(fields[key], key).toBe(value);
+});
+
+When('Tally says the form was sent', async ({ ctx }) => {
+  await ctx.page.evaluate(() => window.__tallyPopup.options.onSubmit({}));
+});
+
+Then('the box says {string}', async ({ ctx }, text) => {
+  await expect(ctx.page.locator('[data-signup-done]:visible')).toContainText(text);
+});
+
+Then('I can download the form pack', async ({ ctx }) => {
+  const link = ctx.page.locator('form.signup--formpack').getByRole('link', { name: 'Download the form pack (ZIP)' });
+  await expect(link).toBeVisible();
+  const download = ctx.page.waitForEvent('download');
+  await link.click();
+  expect((await download).suggestedFilename()).toBe('jobchit-contractor-form-pack.zip');
+});
+
+Then('without JavaScript the box opens the Tally form itself', async ({ ctx }) => {
+  const box = ctx.page.locator(BOX['under the download buttons']);
+  await expect(box).toHaveAttribute('action', 'https://tally.so/r/Nqr5NB');
+  await expect(box).toHaveAttribute('method', 'get');
+  await expect(box.locator('input[type="email"]')).toHaveAttribute('name', 'email');
+  await expect(box.locator('input[name="source"]')).toHaveAttribute('value', /\S/);
+});
+
+// GoatCounter events: a stand-in counter records every call.
+
+Given('GoatCounter is counting', async ({ ctx }) => {
+  await ctx.page.addInitScript(() => { window.__counted = []; window.goatcounter = { count: (o) => window.__counted.push(o) }; });
+});
+
+When('I click into the waitlist email', async ({ ctx }) => {
+  await ctx.page.locator(BOX['under the download buttons']).getByLabel('Email').focus();
+});
+
+Then('GoatCounter counted these events:', async ({ ctx }, table) => {
+  const path = new URL(ctx.page.url()).pathname;
+  for (const [name] of table.raw()) {
+    await expect.poll(() => ctx.page.evaluate(() => window.__counted.filter((c) => c.event).map((c) => c.path))).toContain(`${name}${path}`);
+  }
+});
+
+Then('the waitlist form loads from Tally on this page', async ({ ctx }) => {
+  const path = new URL(ctx.page.url()).pathname;
+  expect(path).toMatch(/\/templates\//);
+  const form = ctx.page.locator('section#waitlist').getByTitle('Join the Jobchit waitlist');
+  await expect(form).toHaveAttribute('src', /^https:\/\/tally\.so\/embed\/Nqr5NB\?.*source=/);
+  await expect(ctx.page.frameLocator('section#waitlist iframe').getByRole('heading', { name: 'Stub form' })).toBeVisible();
+});
+
+When('I download the PDF', async ({ ctx }) => {
+  const download = ctx.page.waitForEvent('download');
+  await ctx.page.getByRole('link', { name: 'Download PDF' }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+});
+
+Then('I see where to join the waitlist after the download', async ({ ctx }) => {
+  const note = ctx.page.getByRole('status');
+  await expect(note).toBeVisible();
+  await expect(note.getByRole('link')).toHaveAttribute('href', /\/#waitlist$/);
+});
+
 When('I choose {string} on the plan card', async ({ ctx }, name) => {
   await ctx.page.getByRole('article', { name: 'Jobchit' }).getByRole('link', { name }).click();
 });
@@ -96,10 +185,11 @@ Then('the page ends with a waitlist link', async ({ ctx }) => {
   await expect(link).toHaveAttribute('href', WAITLIST_HREF);
 });
 
-Then('the waitlist link sits right under the download buttons', async ({ ctx }) => {
-  const link = ctx.page.locator('.tpl-actions + .tpl-cta').getByRole('link', { name: 'Join the waitlist' });
-  await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute('href', WAITLIST_HREF);
+Then('the waitlist box sits right under the download buttons', async ({ ctx }) => {
+  const box = ctx.page.locator('.tpl-actions + .tpl-cta + form.signup--waitlist');
+  await expect(box).toBeVisible();
+  await expect(box.getByText('Want this as a phone form your customer signs? Get early access.')).toBeVisible();
+  await expect(box.getByRole('button', { name: 'Join the waitlist' })).toBeVisible();
 });
 
 // Templates
@@ -110,6 +200,11 @@ Then('the template search listings use forms and keep their headings', async ({ 
       const response = await request.get(`${origin}${prefix}templates/${slug}/`);
       expect(response.status()).toBe(200);
       const html = await response.text();
+      if (slug === 'estimate-hvac') {
+        expect(html).toContain('<title>HVAC Estimate Template (Free Printable PDF) | Jobchit</title>');
+        expect(html).toContain('<h1 id="h1" class="h1">HVAC Estimate Template (Free Printable PDF)</h1>');
+        continue;
+      }
       expect(html, `${prefix}${slug} title`).toMatch(/<title>(?:Change order|Estimate) form\b/);
       expect(html, `${prefix}${slug} description`).toMatch(/<meta name="description" content="[^"<>]*\bform\b/);
       expect(html, `${prefix}${slug} heading`).toContain(`<h1 id="h1" class="h1">${name}</h1>`);
@@ -133,8 +228,11 @@ Then('I see the heading {string}', async ({ ctx }, name) => {
   await expect(ctx.page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible();
 });
 
-Then('the page asks for no sign-in or email', async ({ ctx }) => {
-  await expect(ctx.page.locator('form, input[type="email"], input[type="password"]')).toHaveCount(0);
+// The signup boxes are an optional extra; the PDF is a plain link and nothing asks for a password.
+Then('the download asks for no sign-in or email', async ({ ctx }) => {
+  await expect(ctx.page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', /\/templates\/[a-z-]+\.pdf$/);
+  await expect(ctx.page.locator('input[type="password"]')).toHaveCount(0);
+  await expect(ctx.page.locator('form:not([data-signup]), input[type="email"]:not(form[data-signup] *)')).toHaveCount(0);
   await expect(ctx.page.getByText(/sign in|log in|sign up/i)).toHaveCount(0);
 });
 

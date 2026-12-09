@@ -1,11 +1,25 @@
 <section id="waitlist" class="final" aria-labelledby="h-final">
-  <div class="wrap" data-reveal="up">
-    <h2 id="h-final" class="h2">Be the first to try it on a job.</h2>
-    <p class="lead">Jobchit is still being built. Join the waitlist and we’ll email you when the 14-day trial opens.</p>
+  <div class="wrap"{% if not waitlistLazy %} data-reveal="up"{% endif %}>
+    <h2 id="h-final" class="h2">{{ waitlistHeading or "Be the first to try it on a job." }}</h2>
+    <p class="lead">{{ waitlistLead or "Jobchit is still being built. Leave your email and we’ll write once, when the 14-day trial opens. No card, no spam." }}</p>
+    {%- if waitlistBox %}
+    {%- set signup = {
+      kind: "waitlist",
+      lead: "Get early access to Jobchit, change orders your customer signs on their phone.",
+      button: "Join the waitlist",
+      small: "One email when it’s ready. No spam, unsubscribe anytime.",
+      done: "You’re on the list. Thanks.",
+      source: "home"
+    } %}
+    {% include "signup.njk" %}
+    <p class="form-or">Or tell us a bit more:</p>
+    {%- endif %}
     <div class="form-card">
-      <iframe data-tally-src="https://tally.so/embed/Nqr5NB?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1" title="Join the Jobchit waitlist" loading="lazy" width="100%" height="720"></iframe>
+      <iframe data-tally-src="https://tally.so/embed/Nqr5NB?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1{% if waitlistSource %}&amp;source={{ waitlistSource }}{% endif %}&amp;page={{ page.url | urlencode }}" title="Join the Jobchit waitlist" width="100%" height="720"{% if waitlistLazy %} data-tally-lazy{% endif %}></iframe>
     </div>
     <p class="form-alt">Form not loading? <a href="https://tally.so/r/Nqr5NB">Open it on Tally</a>.</p>
+    {%- if not waitlistLazy %}
     <script async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
+    {%- endif %}
   </div>
 </section>

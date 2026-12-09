@@ -41,11 +41,14 @@ Feature: Free templates
       | Estimate for drywall          |
       | Change order for windows and doors |
       | Estimate for windows and doors |
+      | Change order for masonry      |
+      | Change order for insulation   |
+      | Change order for gutters      |
 
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
     Then I see the heading "<heading>"
-    And the page asks for no sign-in or email
+    And the download asks for no sign-in or email
     And I see a "Print" button
     And I see a "Download PDF" link
     And the "Download PDF" link returns a PDF
@@ -74,7 +77,7 @@ Feature: Free templates
       | the concrete change order         | /templates/change-order-concrete/     | Change order for concrete     |
       | the concrete estimate             | /templates/estimate-concrete/         | Estimate for concrete         |
       | the HVAC change order             | /templates/change-order-hvac/         | Change order for HVAC         |
-      | the HVAC estimate                 | /templates/estimate-hvac/             | Estimate for HVAC             |
+      | the HVAC estimate                 | /templates/estimate-hvac/             | HVAC Estimate Template (Free Printable PDF) |
       | the plumbing change order         | /templates/change-order-plumbers/     | Change order for plumbers     |
       | the plumbing estimate             | /templates/estimate-plumbers/         | Estimate for plumbers         |
       | the fencing change order          | /templates/change-order-fencing/      | Change order for fencing      |

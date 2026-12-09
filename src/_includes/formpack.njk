@@ -1,0 +1,14 @@
+{#- The form pack: every template as PDF and Word in one ZIP, for an email (JOB-57). Single PDFs stay free without one. -#}
+{%- set packHref = "/downloads/" + site.packFile %}
+{%- set signup = {
+  kind: "formpack",
+  heading: "Get every form in one pack",
+  lead: "All " + (templates | length) + " change order and estimate forms in one ZIP, as PDF and as Word files you can edit.",
+  button: "Get the form pack",
+  small: "You’ll also get one email when the phone version is ready. No spam, unsubscribe anytime.",
+  done: "You’re on the list. <a href=\"" + packHref + "\" download data-pack-download>Download the form pack (ZIP)</a>",
+  noscript: "<a href=\"" + packHref + "\" download>Download the form pack (ZIP)</a>",
+  source: "formpack",
+  trade: (slug | tradeOf) if slug else ""
+} %}
+{% include "signup.njk" %}

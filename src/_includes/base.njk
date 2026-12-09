@@ -26,6 +26,7 @@
 <link rel="preload" href="/assets/fonts/public-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
+{% if site.goatcounterCode %}<script data-goatcounter="https://{{ site.goatcounterCode }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{% endif %}
 </head>
 <body class="jc{% if bodyClass %} {{ bodyClass }}{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
