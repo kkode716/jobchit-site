@@ -13,6 +13,9 @@ hasEndCta: true
 {{ content | safe }}
   </div>
   <div class="tpl-after">
+    {%- if extra %}
+{{ extra | safe }}
+    {%- endif %}
     <h2 class="h2 h2--sm">How to use it</h2>
     <ul class="tpl-tips">
       {%- for tip in tips %}
