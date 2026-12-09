@@ -16,6 +16,22 @@ Feature: Join the waitlist
     When I choose "Join the waitlist" in the hero
     Then the waitlist form loads from Tally
 
+  Scenario Outline: Template pages carry the waitlist form itself, not just a link
+    Given I open "<path>"
+    When I choose "Join the waitlist" under the download buttons
+    Then the waitlist form loads from Tally on this page
+
+    Examples:
+      | path                              |
+      | /templates/change-order-fencing/  |
+      | /templates/change-order-masonry/  |
+      | /templates/estimate/              |
+
+  Scenario: Downloading a template points to the waitlist
+    Given I open "/templates/change-order-gutters/"
+    When I download the PDF
+    Then I see where to join the waitlist after the download
+
   Scenario: Tally doesn't load
     Given Tally is blocked
     And I open "/"

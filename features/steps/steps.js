@@ -46,6 +46,30 @@ When('I choose {string} in the hero', async ({ ctx }, name) => {
   await ctx.page.locator('.hero').getByRole('link', { name }).click();
 });
 
+When('I choose {string} under the download buttons', async ({ ctx }, name) => {
+  await ctx.page.locator('.tpl-cta').getByRole('link', { name }).click();
+});
+
+Then('the waitlist form loads from Tally on this page', async ({ ctx }) => {
+  const path = new URL(ctx.page.url()).pathname;
+  expect(path).toMatch(/\/templates\//);
+  const form = ctx.page.locator('section#waitlist').getByTitle('Join the Jobchit waitlist');
+  await expect(form).toHaveAttribute('src', /^https:\/\/tally\.so\/embed\/Nqr5NB\?.*source=/);
+  await expect(ctx.page.frameLocator('section#waitlist iframe').getByRole('heading', { name: 'Stub form' })).toBeVisible();
+});
+
+When('I download the PDF', async ({ ctx }) => {
+  const download = ctx.page.waitForEvent('download');
+  await ctx.page.getByRole('link', { name: 'Download PDF' }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+});
+
+Then('I see where to join the waitlist after the download', async ({ ctx }) => {
+  const note = ctx.page.getByRole('status');
+  await expect(note).toBeVisible();
+  await expect(note.getByRole('link')).toHaveAttribute('href', /\/#waitlist$/);
+});
+
 When('I choose {string} on the plan card', async ({ ctx }, name) => {
   await ctx.page.getByRole('article', { name: 'Jobchit' }).getByRole('link', { name }).click();
 });

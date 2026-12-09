@@ -24,6 +24,36 @@ if (billing) {
   });
 }
 
+// Template pages: the waitlist form loads only when it nears the screen, so the page stays fast.
+const lazyForm = document.querySelector('iframe[data-tally-lazy]');
+if (lazyForm) {
+  const load = () => {
+    if (lazyForm.src) return;
+    const s = document.createElement('script');
+    s.src = 'https://tally.so/widgets/embed.js';
+    s.async = true;
+    s.onload = () => window.Tally && window.Tally.loadEmbeds();
+    s.onerror = () => { lazyForm.src = lazyForm.dataset.tallySrc; };
+    document.head.append(s);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(lazyForm);
+  } else load();
+  addEventListener('hashchange', () => { if (location.hash === '#waitlist') load(); });
+  if (location.hash === '#waitlist') load();
+}
+
+// After a download, point to the waitlist instead of letting the visit end silently.
+for (const a of document.querySelectorAll('[data-download]')) {
+  a.addEventListener('click', () => {
+    const note = document.querySelector('[data-download-note]');
+    if (note) note.hidden = false;
+  });
+}
+
 const root = document.querySelector('.lp-home');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (root && !reduce && 'IntersectionObserver' in window) startMotion(root);
