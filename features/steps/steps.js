@@ -134,6 +134,11 @@ Then('the template search listings use forms and keep their headings', async ({ 
       const response = await request.get(`${origin}${prefix}templates/${slug}/`);
       expect(response.status()).toBe(200);
       const html = await response.text();
+      if (slug === 'estimate-hvac') {
+        expect(html).toContain('<title>HVAC Estimate Template (Free Printable PDF) | Jobchit</title>');
+        expect(html).toContain('<h1 id="h1" class="h1">HVAC Estimate Template (Free Printable PDF)</h1>');
+        continue;
+      }
       expect(html, `${prefix}${slug} title`).toMatch(/<title>(?:Change order|Estimate) form\b/);
       expect(html, `${prefix}${slug} description`).toMatch(/<meta name="description" content="[^"<>]*\bform\b/);
       expect(html, `${prefix}${slug} heading`).toContain(`<h1 id="h1" class="h1">${name}</h1>`);

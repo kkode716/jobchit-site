@@ -77,7 +77,7 @@ Feature: Free templates
       | the concrete change order         | /templates/change-order-concrete/     | Change order for concrete     |
       | the concrete estimate             | /templates/estimate-concrete/         | Estimate for concrete         |
       | the HVAC change order             | /templates/change-order-hvac/         | Change order for HVAC         |
-      | the HVAC estimate                 | /templates/estimate-hvac/             | Estimate for HVAC             |
+      | the HVAC estimate                 | /templates/estimate-hvac/             | HVAC Estimate Template (Free Printable PDF) |
       | the plumbing change order         | /templates/change-order-plumbers/     | Change order for plumbers     |
       | the plumbing estimate             | /templates/estimate-plumbers/         | Estimate for plumbers         |
       | the fencing change order          | /templates/change-order-fencing/      | Change order for fencing      |
