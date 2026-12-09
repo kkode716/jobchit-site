@@ -8,7 +8,17 @@ hasEndCta: true
     <button type="button" class="jc-btn jc-btn--primary" data-print hidden><svg class="jc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg>Print</button>
     <a class="jc-btn" href="/templates/{{ slug }}.pdf" download data-download><svg class="jc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
   </div>
-  <p class="tpl-cta">Free to print and download, no email needed. Want this on your phone, signed by the homeowner on the spot? <a href="{{ page.url }}#waitlist">Join the waitlist</a>.</p>
+  <p class="tpl-cta">Free to print and download, no email needed.</p>
+  {%- set signup = {
+    kind: "waitlist",
+    lead: "Want this as a phone form your customer signs? Get early access.",
+    button: "Join the waitlist",
+    small: "One email when it’s ready. No spam, unsubscribe anytime.",
+    done: "You’re on the list. Thanks.",
+    source: slug,
+    trade: slug | tradeOf
+  } %}
+  {% include "signup.njk" %}
   <p class="tpl-done" data-download-note hidden role="status">Your PDF is downloading. Next time, skip the paper: <a href="{{ page.url }}#waitlist">get Jobchit on your phone when it opens</a>.</p>
   <div class="sheet">
 {{ content | safe }}
@@ -17,6 +27,7 @@ hasEndCta: true
     {%- if extra %}
 {{ extra | safe }}
     {%- endif %}
+    {% include "formpack.njk" %}
     <h2 class="h2 h2--sm">How to use it</h2>
     <ul class="tpl-tips">
       {%- for tip in tips %}

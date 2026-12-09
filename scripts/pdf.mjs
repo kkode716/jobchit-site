@@ -1,9 +1,12 @@
-// Builds /templates/<slug>.pdf from each template page with Playwright's page.pdf(), using the page's print styles.
+// Builds /templates/<slug>.pdf from each template page with Playwright's page.pdf(), using the page's print styles,
+// then the form pack ZIP (every template as PDF + Word) at /downloads/.
 // Usage: node scripts/pdf.mjs <built site folder>   (PATH_PREFIX must match the build)
 import { chromium } from '@playwright/test';
 import { join } from 'node:path';
 import templates from '../src/_data/templates.js';
 import { serve } from './serve.mjs';
+import { buildPack } from './pack.mjs';
+import site from '../src/_data/site.js';
 
 const dir = process.argv[2] || '_site';
 const prefix = process.env.PATH_PREFIX || '/';
@@ -23,6 +26,8 @@ try {
     await page.pdf({ path: join(dir, 'templates', `${slug}.pdf`), format: 'Letter', preferCSSPageSize: true, printBackground: true });
     console.log(`PDF  ${join(dir, 'templates', `${slug}.pdf`)}`);
   }
+  // The form pack: every template as PDF + Word in one ZIP (scripts/pack.mjs).
+  await buildPack({ dir, page, origin, prefix, templates, file: site.packFile });
 } finally {
   await browser.close();
   server.close();
