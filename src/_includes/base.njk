@@ -37,6 +37,7 @@
       <a href="/#how">How it works</a>
       <a href="/pricing/"{% if page.url == "/pricing/" %} aria-current="page"{% endif %}>Pricing</a>
       <a href="/templates/"{% if page.url.startsWith("/templates/") %} aria-current="page"{% endif %}>Templates</a>
+      <a href="/tools/markup-calculator/"{% if page.url.startsWith("/tools/") %} aria-current="page"{% endif %}>Calculator</a>
       {%- if liveRules.length %}
       <a href="{{ liveRules[0].url }}"{% if page.url.startsWith("/state-rules/") %} aria-current="page"{% endif %}>State rules</a>
       {%- endif %}
@@ -77,6 +78,7 @@
   <a class="logo logo--sm" href="/">{% set size = 22 %}{% include "logo.njk" %}Jobchit</a>
   <a href="/pricing/">Pricing</a>
   <a href="/templates/">Templates</a>
+  <a href="/tools/markup-calculator/">Markup calculator</a>
   {%- for rule in liveRules %}
   <a href="{{ rule.url }}">{{ rule.data.state }} rules</a>
   {%- endfor %}

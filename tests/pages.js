@@ -3,6 +3,7 @@ export const PAGES = [
   '/',
   '/pricing/',
   '/templates/',
+  '/tools/markup-calculator/',
   '/templates/change-order-remodelers/',
   '/templates/change-order-handymen/',
   '/templates/estimate/',

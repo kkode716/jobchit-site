@@ -436,3 +436,16 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
   .f__line--sig { height: 32px; }
   .sheet__foot { margin-top: 16px; }
 }
+
+/* Markup calculator */
+.calc { display: grid; gap: 14px; margin: 20px 0 0; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.calc__row { display: grid; gap: 6px; border: 0; margin: 0; padding: 0; }
+.calc__row label, .calc__row legend { font: 600 14px/20px var(--font-sans); padding: 0; }
+.calc input[type=number] { min-height: 44px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: var(--radius-md); background: var(--paper); color: var(--ink); font: 400 16px/24px var(--font-sans); }
+.calc__pick { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.calc__pick legend { width: 100%; }
+.calc__pick label { font-weight: 400; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.calc__res { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; }
+.calc__res dt { font: 600 12px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.calc__res dd { margin: 2px 0 0; font: 800 22px/28px var(--font-sans); }
+.prose p { max-width: 68ch; color: var(--ink-2); }

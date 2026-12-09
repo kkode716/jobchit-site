@@ -1,0 +1,61 @@
+---
+layout: base.njk
+hasEndCta: true
+title: Free markup and margin calculator for contractors | Jobchit
+description: Free markup vs margin calculator for contractors. Enter your cost and a markup or target margin to get the price, plus a change-order mode that adds labor, materials, overhead and markup. Works offline.
+heading: Markup and margin calculator for contractors
+sub: Work out the price from your cost, or price a change order and see the new contract total. It runs in your browser and nothing is saved or sent.
+permalink: /tools/markup-calculator/
+---
+<section class="wrap sec sec--narrow" aria-labelledby="h-basic">
+  <h2 id="h-basic" class="h2">Price from cost</h2>
+  <form class="calc" data-calc="basic" onsubmit="return false">
+    <div class="calc__row">
+      <label for="b-cost">Your cost ($)</label>
+      <input id="b-cost" type="number" inputmode="decimal" min="0" step="any" value="1000">
+    </div>
+    <fieldset class="calc__row calc__pick">
+      <legend>I want to set my</legend>
+      <label><input type="radio" name="b-mode" value="markup" checked> Markup</label>
+      <label><input type="radio" name="b-mode" value="margin"> Margin</label>
+    </fieldset>
+    <div class="calc__row">
+      <label for="b-pct">Percent (%)</label>
+      <input id="b-pct" type="number" inputmode="decimal" min="0" step="any" value="25">
+    </div>
+    <div id="b-out" class="calc__out" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="wrap sec sec--narrow" aria-labelledby="h-change">
+  <h2 id="h-change" class="h2">Change-order price</h2>
+  <p class="lead">Overhead is added to labor and materials, then markup is added on top of that.</p>
+  <form class="calc" data-calc="change" onsubmit="return false">
+    <div class="calc__row"><label for="c-labor">Extra labor ($)</label><input id="c-labor" type="number" inputmode="decimal" min="0" step="any" value="600"></div>
+    <div class="calc__row"><label for="c-mats">Extra materials ($)</label><input id="c-mats" type="number" inputmode="decimal" min="0" step="any" value="400"></div>
+    <div class="calc__row"><label for="c-oh">Overhead (%)</label><input id="c-oh" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+    <div class="calc__row"><label for="c-mk">Markup (%)</label><input id="c-mk" type="number" inputmode="decimal" min="0" step="any" value="15"></div>
+    <div class="calc__row"><label for="c-orig">Original contract total ($)</label><input id="c-orig" type="number" inputmode="decimal" min="0" step="any" value="20000"></div>
+    <div id="c-out" class="calc__out" aria-live="polite"></div>
+  </form>
+  <p class="tpl-note">Put the result on a signed form: <a href="/templates/change-order-remodelers/">change-order template</a> · <a href="/templates/estimate/">estimate template</a>.</p>
+</section>
+
+<section class="wrap sec sec--narrow" aria-labelledby="h-explain">
+  <h2 id="h-explain" class="h2">Markup vs margin</h2>
+  <div class="prose">
+    <p>Markup is profit as a share of your <strong>cost</strong>. Margin is profit as a share of your <strong>price</strong>. Both describe the same dollars, so margin is always the smaller number.</p>
+    <p>Example: a job costs you $1,000 and you add a 25% markup. The price is $1,250 and the profit is $250. That $250 is 25% of the $1,000 cost (markup) but only 20% of the $1,250 price (margin). If you wanted a 25% margin you would need to charge $1,333.33, which is a 33.3% markup.</p>
+    <p>Pick one and stick with it when you quote, so your numbers mean the same thing from job to job.</p>
+  </div>
+  <p class="tpl-note">This page is general information, not financial or legal advice. Check your own costs and any rules for your trade and state.</p>
+</section>
+
+<section class="final" aria-labelledby="h-cta-end">
+  <div class="wrap">
+    <h2 id="h-cta-end" class="h2">Want Jobchit on your phone?</h2>
+    <p class="lead">It’s still being built. Join the waitlist and we’ll email you when the 14-day trial opens. The tools and templates stay free.</p>
+    <div class="ctas"><a class="jc-btn jc-btn--primary" href="/#waitlist">Join the waitlist</a></div>
+  </div>
+</section>
+<script type="module" src="/assets/js/markup.js"></script>
