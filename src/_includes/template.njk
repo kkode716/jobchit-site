@@ -34,6 +34,18 @@ hasEndCta: true
       <li>{{ tip }}</li>
       {%- endfor %}
     </ul>
+    {%- if after %}
+{{ after | safe }}
+    {%- endif %}
+    {%- if faq %}
+    <h2 class="h2 h2--sm">{{ faqHeading or "Questions" }}</h2>
+    <dl class="faq tpl-faq">
+      {%- for item in faq %}
+      <div><dt>{{ item.q }}</dt><dd>{{ item.a | safe }}</dd></div>
+      {%- endfor %}
+    </dl>
+    <script type="application/ld+json">{{ faq | faqJsonLd | safe }}</script>
+    {%- endif %}
     {%- set related = templates | relatedTemplates(slug) %}
     <h2 class="h2 h2--sm tpl-related__h">More free forms</h2>
     {%- if related.pair %}

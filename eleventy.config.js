@@ -26,6 +26,18 @@ export default function (eleventyConfig) {
   });
   // The trade in a template slug (change-order-roofing -> roofing); empty for the general forms.
   eleventyConfig.addFilter('tradeOf', (slug) => slug.replace(/^(change-order|estimate)-?/, ''));
+  // FAQPage JSON-LD built from the same front matter as the visible FAQ, so the two always match.
+  // Answers are HTML (they may hold links); the JSON-LD gets their plain text. `<` is escaped so the
+  // JSON can't close its <script> tag.
+  eleventyConfig.addFilter('faqJsonLd', (faq) => JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() },
+    })),
+  }).replace(/</g, '\\u003c'));
   eleventyConfig.addCollection('stateRules', (api) => api.getFilteredByGlob('src/state-rules/*.njk'));
 }
 

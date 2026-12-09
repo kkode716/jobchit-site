@@ -288,6 +288,9 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
 .tpl-tips { margin: 16px 0 0; padding-left: 20px; color: var(--ink-2); line-height: 26px; }
 .tpl-tips li + li { margin-top: 6px; }
 .tpl-related__h { margin-top: 40px; }
+.tpl-popular { margin: 0 0 32px; }
+.tpl-popular .h2 { margin: 0; }
+.tpl-faq { margin-top: 16px; }
 .tpl-related__pair { margin: 16px 0 0; color: var(--ink-2); line-height: 26px; }
 .tpl-related { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; line-height: 26px; }
 .tpl-related__pair a, .tpl-related a { color: var(--ink); }
