@@ -52,7 +52,7 @@ When('I choose {string} at the end of the template', async ({ ctx }, name) => {
 
 // One-field signup boxes (waitlist and form pack)
 
-const BOX = { 'under the download buttons': '.tpl-actions ~ form.signup--waitlist', 'in the waitlist section': 'section#waitlist form.signup--waitlist', 'for the form pack': 'form.signup--formpack' };
+const BOX = { 'under the download buttons': '.tpl-actions ~ form.signup--waitlist', 'in the waitlist section': 'section#waitlist form.signup--waitlist', 'for the form pack': 'form.signup--formpack', 'under the calculator': '[data-calc="change"] ~ form.signup--waitlist' };
 
 const joinWith = async (ctx, where, email) => {
   const box = ctx.page.locator(BOX[where]);
@@ -61,6 +61,28 @@ const joinWith = async (ctx, where, email) => {
 };
 When('I join the waitlist with {string} under the download buttons', ({ ctx }, email) => joinWith(ctx, 'under the download buttons', email));
 When('I join the waitlist with {string} in the waitlist section', ({ ctx }, email) => joinWith(ctx, 'in the waitlist section', email));
+When('I join the waitlist with {string} under the calculator', ({ ctx }, email) => joinWith(ctx, 'under the calculator', email));
+
+// Markup calculator
+
+When('I enter a cost of {string} with a {string} of {string}', async ({ ctx }, cost, mode, pct) => {
+  const form = ctx.page.locator('[data-calc="basic"]');
+  await form.getByLabel('Your cost ($)').fill(cost);
+  await form.getByLabel(mode).check();
+  await form.getByLabel('Percent (%)').fill(pct);
+});
+
+Then('the price result shows {string} and a margin of {string}', async ({ ctx }, price, margin) => {
+  const out = ctx.page.locator('#b-out');
+  await expect(out.locator('div', { hasText: 'Price to charge' }).locator('dd')).toHaveText(price);
+  await expect(out.locator('div', { hasText: 'Margin' }).locator('dd')).toHaveText(margin);
+});
+
+Then('the change-order result shows {string} and a new total of {string}', async ({ ctx }, price, total) => {
+  const out = ctx.page.locator('#c-out');
+  await expect(out.locator('div', { hasText: 'Change-order price' }).locator('dd')).toHaveText(price);
+  await expect(out.locator('div', { hasText: 'New contract total' }).locator('dd')).toHaveText(total);
+});
 
 When('I ask for the form pack with {string}', async ({ ctx }, email) => {
   const box = ctx.page.locator(BOX['for the form pack']);
