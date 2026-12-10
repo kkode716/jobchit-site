@@ -3,8 +3,8 @@
 const source = (section) => `https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=${section}`;
 
 export default {
-  verified: '2026-10-29',
-  verifiedText: 'October 29, 2026',
+  verified: '2026-12-10',
+  verifiedText: 'December 10, 2026',
   sections: [
     {
       number: '7159',

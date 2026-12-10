@@ -74,9 +74,9 @@ test('home page and template index link both pages with search anchor text', () 
 });
 
 test('state rules pages link the electrician change order form', () => {
-  for (const s of ['california', 'virginia']) {
+  for (const [s, h] of [['california', 'Use it on the job'], ['virginia', 'Forms for your trade']]) {
     const html = read(`state-rules/${s}/index.html`);
-    assert.ok(html.includes('>Forms for your trade</h2>'), s);
+    assert.ok(html.includes(`>${h}</h2>`), s);
     assert.match(html, /<a href="\/templates\/change-order-electricians\/">Change order form for electricians<\/a>/, s);
   }
 });

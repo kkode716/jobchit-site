@@ -3,14 +3,29 @@ layout: base.njk
 draft: false
 state: California
 permalink: /state-rules/california/
-title: California change order rules, quoted from the code | Jobchit
-description: What California's Business and Professions Code sections 7159 and 7159.10 say about putting contract changes in writing and signing them before the work starts, quoted word for word.
-heading: "California: changes in writing, signed before the work"
+title: "California Change Order Requirements: B&P Code 7159 & 7159.10, Quoted | Jobchit"
+description: What California Business and Professions Code sections 7159 and 7159.10 say about written, signed change orders for home improvement and small service and repair contracts, quoted word for word, with the date we checked.
+heading: "California change orders: what sections 7159 and 7159.10 require"
 sub: What the Business and Professions Code says about written, signed change orders for home improvement and service and repair work.
+faq:
+  - q: Does a change order have to be in writing in California?
+    a: For a home improvement contract over $500, section 7159 says a change order becomes part of the contract only if it is in writing and signed by the parties before the work it covers starts. For a small service and repair contract, section 7159.10 says any changes are to be in writing and signed or acknowledged.
+  - q: When must it be signed?
+    a: Section 7159 says before the work covered by the change order starts. The exact words are quoted in the section 7159 part of this page.
+  - q: Does this apply to every job?
+    a: No. Each section has conditions, such as a contract price over $500 for section 7159 and $750 or less for section 7159.10, and both have more requirements than the parts quoted here, so read the full text at the links on this page.
 ---
 <div class="wrap sec sec--tight rule">
   <article class="rule__body" aria-labelledby="h-plain">
     <p class="rule__verified">Verified on <time datetime="{{ california.verified }}">{{ california.verifiedText }}</time> against the official text on leginfo.legislature.ca.gov.</p>
+
+    <h2 class="h2 h2--sm">Quick answers</h2>
+    <ul class="rule__summary">
+      <li>Section 7159 covers home improvement contracts with a total price over $500: see <a href="#h-7159">section 7159 below</a>.</li>
+      <li>Section 7159.10 covers small service and repair contracts of $750 or less that meet its conditions: see <a href="#h-7159-10">section 7159.10 below</a>.</li>
+      <li>A change order becomes part of a home improvement contract only if it is in writing and signed before the work it covers starts: see <a href="#h-7159">section 7159 below</a>.</li>
+      <li>The change order describes the scope of the change, the cost added or taken off, and the effect on the payment schedule: see <a href="#h-7159">section 7159 below</a>.</li>
+    </ul>
 
     <h2 id="h-plain" class="h2 h2--sm">In plain words</h2>
     <ul class="rule__summary">
@@ -33,11 +48,25 @@ sub: What the Business and Professions Code says about written, signed change or
     </section>
     {%- endfor %}
 
-    <h2 class="h2 h2--sm">Forms for your trade</h2>
+    <h2 class="h2 h2--sm">FAQ</h2>
+    <dl class="faq">
+      {%- for item in faq %}
+      <div><dt>{{ item.q }}</dt><dd>{{ item.a | safe }}</dd></div>
+      {%- endfor %}
+    </dl>
+    <script type="application/ld+json">{{ faq | faqJsonLd | safe }}</script>
+
+    <h2 class="h2 h2--sm">Use it on the job</h2>
+    <p>A free printable form, not legal advice.</p>
     <ul class="tpl-related">
+      <li><a href="/templates/change-order-remodelers/">Change order form for remodelers</a></li>
+      <li><a href="/templates/change-order-handymen/">Change order form for handymen</a></li>
       <li><a href="/templates/change-order-electricians/">Change order form for electricians</a></li>
-      <li><a href="/templates/change-order-hvac/">Change order form for HVAC</a></li>
       <li><a href="/templates/change-order-plumbers/">Change order form for plumbers</a></li>
+      <li><a href="/templates/change-order-hvac/">Change order form for HVAC</a></li>
+      <li><a href="/templates/change-order-roofing/">Change order form for roofing</a></li>
+      <li><a href="/templates/change-order-painters/">Change order form for painters</a></li>
+      <li><a href="/templates/change-order-kitchens/">Change order form for kitchens</a></li>
       <li><a href="/templates/">All free forms</a></li>
     </ul>
 

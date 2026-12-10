@@ -51,6 +51,7 @@ hasEndCta: true
     {%- if related.pair %}
     <p class="tpl-related__pair">{% if related.kind == "change-order" %}Pricing the job first?{% else %}Customer asking for extra work?{% endif %} <a href="/templates/{{ related.pair.slug }}/">{{ related.pair.name }}</a></p>
     {%- endif %}
+    {% include "state-rules-line.njk" %}
     <ul class="tpl-related">
       {%- for t in related.others %}
       <li><a href="/templates/{{ t.slug }}/">{{ t.name }}</a></li>
