@@ -42,8 +42,8 @@ Given('I open {string}', async ({ ctx }, path) => {
 
 // Waitlist
 
-When('I choose {string} in the hero', async ({ ctx }, name) => {
-  await ctx.page.locator('.hero').getByRole('link', { name }).click();
+When('I choose {string} in the header', async ({ ctx }, name) => {
+  await ctx.page.locator('.site-head').getByRole('link', { name }).click();
 });
 
 When('I choose {string} at the end of the template', async ({ ctx }, name) => {
@@ -52,7 +52,7 @@ When('I choose {string} at the end of the template', async ({ ctx }, name) => {
 
 // One-field signup boxes (waitlist and form pack)
 
-const BOX = { 'under the download buttons': '.tpl-actions ~ form.signup--waitlist', 'in the waitlist section': 'section#waitlist form.signup--waitlist', 'for the form pack': 'form.signup--formpack', 'under the calculator': '[data-calc="change"] ~ form.signup--waitlist' };
+const BOX = { 'in the hero': '.hero form.signup--waitlist', 'under the download buttons': '.tpl-actions ~ form.signup--waitlist', 'in the waitlist section': 'section#waitlist form.signup--waitlist', 'for the form pack': 'form.signup--formpack', 'under the calculator': '[data-calc="change"] ~ form.signup--waitlist' };
 
 const joinWith = async (ctx, where, email) => {
   const box = ctx.page.locator(BOX[where]);
@@ -60,6 +60,7 @@ const joinWith = async (ctx, where, email) => {
   await box.getByRole('button', { name: 'Join the waitlist' }).click();
 };
 When('I join the waitlist with {string} under the download buttons', ({ ctx }, email) => joinWith(ctx, 'under the download buttons', email));
+When('I join the waitlist with {string} in the hero', ({ ctx }, email) => joinWith(ctx, 'in the hero', email));
 When('I join the waitlist with {string} in the waitlist section', ({ ctx }, email) => joinWith(ctx, 'in the waitlist section', email));
 When('I join the waitlist with {string} under the calculator', ({ ctx }, email) => joinWith(ctx, 'under the calculator', email));
 
@@ -124,6 +125,33 @@ Then('without JavaScript the box opens the Tally form itself', async ({ ctx }) =
 
 Given('GoatCounter is counting', async ({ ctx }) => {
   await ctx.page.addInitScript(() => { window.__counted = []; window.goatcounter = { count: (o) => window.__counted.push(o) }; });
+});
+
+When('I click into the hero email', async ({ ctx }) => {
+  await ctx.page.locator(BOX['in the hero']).getByLabel('Email').focus();
+});
+
+Then('the hero email box is on the first screen', async ({ ctx }) => {
+  const box = ctx.page.locator(BOX['in the hero']);
+  for (const el of [box.getByLabel('Email'), box.getByRole('button', { name: 'Join the waitlist' })]) {
+    await expect(el).toBeVisible();
+    const r = await el.boundingBox();
+    expect(r.y + r.height, 'below the first screen').toBeLessThanOrEqual(ctx.page.viewportSize().height);
+  }
+});
+
+Then('the founding-member line is on the first screen', async ({ ctx }) => {
+  const line = ctx.page.locator('.hero').getByText('First 50 on the waitlist get a Founding Member rate', { exact: false });
+  await expect(line).toBeVisible();
+  const r = await line.boundingBox();
+  expect(r.y + r.height, 'below the first screen').toBeLessThanOrEqual(ctx.page.viewportSize().height);
+});
+
+Then('without JavaScript the hero box opens the Tally form itself', async ({ ctx }) => {
+  const box = ctx.page.locator(BOX['in the hero']);
+  await expect(box).toHaveAttribute('action', 'https://tally.so/r/Nqr5NB');
+  await expect(box.locator('input[type="email"]')).toHaveAttribute('name', 'email');
+  await expect(box.locator('input[name="source"]')).toHaveAttribute('value', 'home-hero');
 });
 
 When('I click into the waitlist email', async ({ ctx }) => {

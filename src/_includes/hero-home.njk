@@ -2,8 +2,18 @@
   <div class="wrap hero">
     <h1 id="h1" class="h1">Get every change <span class="key">signed</span> before the work starts.</h1>
     <p class="sub">Write the estimate on your phone. When the customer asks for more, write the change and they sign it on the spot. You both keep a dated copy.</p>
-    <div class="ctas">
-      <a class="jc-btn jc-btn--primary" href="#waitlist">Join the waitlist</a>
+    {%- set signup = {
+      kind: "waitlist",
+      id: "hero",
+      lead: "Get early access to Jobchit.",
+      button: "Join the waitlist",
+      offer: site.founding,
+      small: "One email when it’s ready. No spam, unsubscribe anytime.",
+      done: "You’re on the list. Thanks.",
+      source: "home-hero"
+    } %}
+    {% include "signup.njk" %}
+    <div class="ctas ctas--after">
       <a class="jc-btn" href="/templates/">Get a free template</a>
     </div>
     <p class="trial">$24 a month or $240 a year. 14 days free, no card, when it opens.</p>
