@@ -25,7 +25,7 @@ gitleaks runs in Docker with the pinned image in `.github/workflows/ci.yml`.
 | Variable | Default | What it does |
 |---|---|---|
 | `PATH_PREFIX` | `/` | Path the site lives under, such as `/jobchit-site/` on github.io |
-| `SITE_URL` | `http://localhost:8080` | Origin only, used for canonical links, the sitemap and robots.txt |
+| `SITE_URL` | `http://localhost:8080` | Origin only, used for canonical links, the sitemap and robots.txt. Link previews (`og:url`, `og:image`) use it when it is https, else `https://jobchit.com` |
 | `CONTACT_EMAIL` | empty | The address on the Privacy page; the Pages workflow refuses to publish without it |
 | `PUBLISH` | unset | `1` leaves out pages marked `draft: true` |
 | `OUT_DIR` | `_site` | Output folder |
@@ -34,6 +34,7 @@ gitleaks runs in Docker with the pinned image in `.github/workflows/ci.yml`.
 
 - Requirement pages quote the statute word for word from the official source, show the date it was verified, and end with the fixed footer. They start as `draft: true` and go live only after the founder approves them.
 - Never write "legally binding", "compliant", "guaranteed", "meets California law", or anything about e-signature validity. `test/unit/banned.test.mjs` fails the build on these.
+- The link preview image is `src/assets/og/jobchit-og.png` (1200x630). Edit `scripts/og-image.mjs` and run `node scripts/og-image.mjs` to redraw it.
 - The waitlist form is a Tally embed (`src/_includes/waitlist.njk`); edit its questions in Tally. Tests stub Tally (`tests/tally.js`), so they don't need its servers.
 
 Deploys run only by hand, from `.github/workflows/pages.yml`.
