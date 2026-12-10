@@ -275,6 +275,12 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
 .signup__input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--edge); border-radius: var(--radius-md); background: var(--paper); color: var(--ink); font: 400 16px/1.2 var(--font-sans); }
 .signup__input::placeholder { color: var(--ink-3); }
 .signup__input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.signup__offer { margin: 10px 0 0; padding: 8px 10px; border-radius: var(--radius-md); background: var(--signed-bg); color: var(--ink); font-size: 14px; line-height: 20px; font-weight: 600; }
+.signup--done .signup__offer { display: none; }
+.offer { max-width: 720px; margin: 12px auto 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); text-wrap: pretty; }
+.plan__offer { margin: 12px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.hero .signup { margin: 28px auto 0; }
+.ctas--after { margin-top: 16px; }
 .signup__small { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); }
 .signup__small a, .signup__done a { color: var(--ink); font-weight: 600; }
 .signup__done { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--signed-bg); color: var(--ink); font-weight: 600; }
@@ -360,6 +366,10 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
   .band::before { background-position: 50% -64px; -webkit-mask-image: linear-gradient(transparent 0, #000 100px, #000 calc(100% - 120px), transparent), radial-gradient(ellipse 300px 200px at 50% 45%, rgba(0,0,0,.3), #000); mask-image: linear-gradient(transparent 0, #000 100px, #000 calc(100% - 120px), transparent), radial-gradient(ellipse 300px 200px at 50% 45%, rgba(0,0,0,.3), #000); }
   .sub { margin-top: 18px; font-size: 18px; line-height: 28px; }
   .ctas { flex-direction: column; margin-top: 28px; }
+  .ctas--after { margin-top: 12px; }
+  .lp-home .hero { padding-top: 28px; }
+  .lp-home .sub { margin-top: 14px; font-size: 17px; line-height: 26px; }
+  .hero .signup { margin-top: 20px; padding: 14px 16px; }
   .shotband { padding-top: 0; }
   .shot--desk { display: none; }
   .phone { display: flex; }

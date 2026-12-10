@@ -1,13 +1,14 @@
 {#- One-field signup box (waitlist or form pack). Without JavaScript it opens the Tally form with the email filled in;
-    with it, the Tally form opens over the page (src/assets/js/signup.js). Set `signup` before including. -#}
-<form class="signup signup--{{ signup.kind }}" action="https://tally.so/r/Nqr5NB" method="get" target="_blank" data-signup="{{ signup.kind }}" aria-labelledby="signup-{{ signup.kind }}-lead">
+    with it, the Tally form opens over the page (src/assets/js/signup.js). Set `signup` before including; `signup.id` keeps element ids unique when a page has two boxes of one kind. -#}
+{%- set sid = signup.id or signup.kind -%}
+<form class="signup signup--{{ signup.kind }}" action="https://tally.so/r/Nqr5NB" method="get" target="_blank" data-signup="{{ signup.kind }}" aria-labelledby="signup-{{ sid }}-lead">
   {%- if signup.heading %}
   <h2 class="h2 h2--sm signup__h">{{ signup.heading }}</h2>
   {%- endif %}
-  <p class="signup__lead" id="signup-{{ signup.kind }}-lead">{{ signup.lead }}</p>
+  <p class="signup__lead" id="signup-{{ sid }}-lead">{{ signup.lead }}</p>
   <div class="signup__row">
-    <label class="jc-sr" for="signup-{{ signup.kind }}-email">Email</label>
-    <input class="signup__input" id="signup-{{ signup.kind }}-email" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com">
+    <label class="jc-sr" for="signup-{{ sid }}-email">Email</label>
+    <input class="signup__input" id="signup-{{ sid }}-email" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com">
     <button class="jc-btn jc-btn--primary" type="submit">{{ signup.button }}</button>
   </div>
   <input type="hidden" name="source" value="{{ signup.source }}">
@@ -15,7 +16,12 @@
   {%- if signup.trade %}
   <input type="hidden" name="trade" value="{{ signup.trade }}">
   {%- endif %}
+  {%- if signup.offer %}
+  <p class="signup__offer">{{ signup.offer }}</p>
+  {%- endif %}
+  {%- if signup.small %}
   <p class="signup__small">{{ signup.small }}</p>
+  {%- endif %}
   <p class="signup__done" data-signup-done hidden role="status">{{ signup.done | safe }}</p>
   {%- if signup.noscript %}
   <noscript><p class="signup__small">{{ signup.noscript | safe }}</p></noscript>

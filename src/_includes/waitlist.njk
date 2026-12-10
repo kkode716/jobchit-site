@@ -2,6 +2,7 @@
   <div class="wrap"{% if not waitlistLazy %} data-reveal="up"{% endif %}>
     <h2 id="h-final" class="h2">{{ waitlistHeading or "Be the first to try it on a job." }}</h2>
     <p class="lead">{{ waitlistLead or "Jobchit is still being built. Leave your email and we’ll write once, when the 14-day trial opens. No card, no spam." }}</p>
+    <p class="offer">{{ site.founding }}</p>
     {%- if waitlistBox %}
     {%- set signup = {
       kind: "waitlist",

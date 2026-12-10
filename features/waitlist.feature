@@ -1,9 +1,9 @@
 Feature: Join the waitlist
   A contractor who wants Jobchit can reach the waitlist from the hero and from the pricing page.
 
-  Scenario: From the hero on the home page
+  Scenario: From the header on the home page
     Given I open "/"
-    When I choose "Join the waitlist" in the hero
+    When I choose "Join the waitlist" in the header
     Then I am at the waitlist section
 
   Scenario: From the plan card on the pricing page
@@ -13,7 +13,7 @@ Feature: Join the waitlist
 
   Scenario: The form loads in the waitlist section
     Given I open "/"
-    When I choose "Join the waitlist" in the hero
+    When I choose "Join the waitlist" in the header
     Then the waitlist form loads from Tally
 
   Scenario Outline: Template pages carry the waitlist form itself, not just a link
@@ -35,7 +35,7 @@ Feature: Join the waitlist
   Scenario: Tally doesn't load
     Given Tally is blocked
     And I open "/"
-    When I choose "Join the waitlist" in the hero
+    When I choose "Join the waitlist" in the header
     Then I can open the form on Tally
 
   Scenario: JavaScript is off
@@ -119,3 +119,35 @@ Feature: Join the waitlist
       | waitlist-view  |
       | waitlist-focus |
       | pdf-download   |
+
+  Scenario: The home page shows the email box and the founding offer on the first phone screen
+    Given I am on a phone
+    And I open "/"
+    Then the hero email box is on the first screen
+    And the founding-member line is on the first screen
+
+  Scenario: Product Hunt visitors join from the hero with their tags
+    Given I open "/?utm_source=producthunt&utm_medium=referral&utm_campaign=launch"
+    When I join the waitlist with "pro@example.com" in the hero
+    Then the Tally form opens over the page with:
+      | email        | pro@example.com |
+      | source       | home-hero       |
+      | page         | /               |
+      | utm_source   | producthunt     |
+      | utm_medium   | referral        |
+      | utm_campaign | launch          |
+    When Tally says the form was sent
+    Then the box says "You’re on the list. Thanks."
+
+  Scenario: The hero box is counted in GoatCounter
+    Given GoatCounter is counting
+    And I open "/?utm_source=producthunt&utm_medium=referral&utm_campaign=launch"
+    When I click into the hero email
+    Then GoatCounter counted these events:
+      | waitlist-view  |
+      | waitlist-focus |
+
+  Scenario: The hero box works without JavaScript
+    Given JavaScript is off
+    And I open "/"
+    Then without JavaScript the hero box opens the Tally form itself

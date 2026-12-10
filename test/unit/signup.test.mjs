@@ -82,9 +82,13 @@ test('every template page has the email-only waitlist box under the download but
 
 test('the home page and the templates page carry their boxes', () => {
   const home = read('index.html');
-  assert.equal(hidden(box(home, 'waitlist'), 'source'), 'home');
-  assert.match(box(home, 'waitlist'), /Get early access to Jobchit, change orders your customer signs on their phone\./);
-  assert.ok(home.indexOf(box(home, 'waitlist')) > home.indexOf('<section id="waitlist"'), 'home box is outside the waitlist section');
+  // JOB-85: the hero has its own box (source home-hero) and the waitlist section keeps its box (source home).
+  const hero = box(home, 'waitlist');
+  assert.equal(hidden(hero, 'source'), 'home-hero');
+  assert.ok(home.indexOf(hero) < home.indexOf('<section id="waitlist"'), 'hero box should come first');
+  const section = home.slice(home.indexOf('<section id="waitlist"'));
+  assert.equal(hidden(box(section, 'waitlist'), 'source'), 'home');
+  assert.match(box(section, 'waitlist'), /Get early access to Jobchit, change orders your customer signs on their phone\./);
   const hub = read('templates/index.html');
   assert.equal(hidden(box(hub, 'formpack'), 'source'), 'formpack');
   assert.ok(hub.indexOf(box(hub, 'formpack')) < hub.indexOf('<ul class="tpl-list">'), 'the pack box should come before the list');
