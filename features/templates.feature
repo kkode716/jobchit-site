@@ -73,7 +73,7 @@ Feature: Free templates
       | the roofing change order          | /templates/change-order-roofing/     | Change order for roofing     |
       | the roofing estimate              | /templates/estimate-roofing/         | Estimate for roofing         |
       | the electrician change order      | /templates/change-order-electricians/ | Electrician change order form (free template) |
-      | the electrician estimate          | /templates/estimate-electricians/     | Estimate for electricians     |
+      | the electrician estimate          | /templates/estimate-electricians/     | Electrician estimate form and work order (free template) |
       | the concrete change order         | /templates/change-order-concrete/     | Change order for concrete     |
       | the concrete estimate             | /templates/estimate-concrete/         | Estimate for concrete         |
       | the HVAC change order             | /templates/change-order-hvac/         | Change order for HVAC         |

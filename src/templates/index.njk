@@ -15,6 +15,16 @@ sub: Print them or download the PDF. No account, no email.
     <ul class="tpl-related">
       <li><a href="/templates/change-order-electricians/">Electrician change order form</a></li>
       <li><a href="/templates/estimate-hvac/">HVAC estimate template</a></li>
+      <li><a href="/templates/estimate-electricians/">Electrician estimate form and work order</a></li>
+    </ul>
+  </div>
+  <div class="tpl-popular tpl-states">
+    <h2 class="h2 h2--sm">State rules</h2>
+    <p>What the law says about written change orders, quoted word for word with the date we checked it.</p>
+    <ul class="tpl-related">
+      {%- for rule in collections.stateRules | live %}
+      <li><a href="{{ rule.url }}">{{ rule.data.state }} change order rules</a></li>
+      {%- endfor %}
     </ul>
   </div>
   <ul class="tpl-list">
