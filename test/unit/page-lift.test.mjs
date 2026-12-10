@@ -58,7 +58,7 @@ test('FAQ JSON-LD matches the visible FAQ word for word', () => {
 });
 
 test('pages without an FAQ carry no FAQ JSON-LD', () => {
-  assert.doesNotMatch(read('templates/estimate-plumbers/index.html'), /FAQPage/);
+  assert.doesNotMatch(read('templates/estimate-roofing/index.html'), /FAQPage/);
 });
 
 test('home page and template index link both pages with search anchor text', () => {

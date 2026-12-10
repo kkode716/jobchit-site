@@ -61,7 +61,7 @@ Feature: Free templates
       | the handyman template             | /templates/change-order-handymen/    | Change order for handymen    |
       | the estimate template             | /templates/estimate/                 | Estimate                     |
       | the painter change order          | /templates/change-order-painters/    | Change order for painters    |
-      | the painter estimate              | /templates/estimate-painters/        | Estimate for painters        |
+      | the painter estimate              | /templates/estimate-painters/        | Painting estimate form and work order (free template) |
       | the flooring change order         | /templates/change-order-flooring/    | Change order for flooring    |
       | the flooring estimate             | /templates/estimate-flooring/        | Estimate for flooring        |
       | the deck change order             | /templates/change-order-decks/       | Change order for decks       |
@@ -79,7 +79,7 @@ Feature: Free templates
       | the HVAC change order             | /templates/change-order-hvac/         | Change order for HVAC         |
       | the HVAC estimate                 | /templates/estimate-hvac/             | HVAC estimate template (free form) |
       | the plumbing change order         | /templates/change-order-plumbers/     | Change order for plumbers     |
-      | the plumbing estimate             | /templates/estimate-plumbers/         | Estimate for plumbers         |
+      | the plumbing estimate             | /templates/estimate-plumbers/         | Plumbing estimate form (itemized price list template) |
       | the fencing change order          | /templates/change-order-fencing/      | Change order for fencing      |
       | the fencing estimate              | /templates/estimate-fencing/          | Estimate for fencing          |
       | the tile change order             | /templates/change-order-tile/         | Change order for tile         |

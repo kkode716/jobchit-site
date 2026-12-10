@@ -36,8 +36,8 @@ test('every template PDF is one US Letter page', () => {
 test('template search copy says form while page headings stay unchanged', () => {
   for (const { slug, name } of templates) {
     const html = read(`templates/${slug}/index.html`);
-    // Search-tuned pages (JOB-46, JOB-47, JOB-49); their exact copy is checked in page-lift*.test.mjs.
-    if (['estimate-hvac', 'change-order-electricians', 'estimate-electricians'].includes(slug)) continue;
+    // Search-tuned pages (JOB-46, JOB-47, JOB-49, JOB-50, JOB-51); their exact copy is checked in page-lift*.test.mjs.
+    if (['estimate-hvac', 'change-order-electricians', 'estimate-electricians', 'estimate-plumbers', 'estimate-painters'].includes(slug)) continue;
     assert.match(html, /<title>(?:Change order|Estimate) form\b/, `${slug} title needs form`);
     assert.match(html, /<meta name="description" content="[^"<>]*\bform\b/, `${slug} description needs form`);
     assert.ok(html.includes(`<h1 id="h1" class="h1">${name}</h1>`), `${slug} heading changed`);
