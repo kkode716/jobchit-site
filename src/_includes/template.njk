@@ -49,7 +49,10 @@ hasEndCta: true
     {%- set related = templates | relatedTemplates(slug) %}
     <h2 class="h2 h2--sm tpl-related__h">More free forms</h2>
     {%- if related.pair %}
-    <p class="tpl-related__pair">{% if related.kind == "change-order" %}Pricing the job first?{% else %}Customer asking for extra work?{% endif %} <a href="/templates/{{ related.pair.slug }}/">{{ related.pair.name }}</a></p>
+    <p class="tpl-related__pair">{{ related.pairLead }} <a href="/templates/{{ related.pair.slug }}/">{{ related.pair.name }}</a></p>
+    {%- endif %}
+    {%- if related.sameTrade.length %}
+    <p class="tpl-related__pair">Also for this trade: {% for t in related.sameTrade %}<a href="/templates/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
     {%- endif %}
     {% include "state-rules-line.njk" %}
     <ul class="tpl-related">

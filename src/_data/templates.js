@@ -86,6 +86,11 @@ export default [
     summary: 'Service and panel size, new circuits and breakers, wire, devices and fixtures, wall patching, permit, line items and total, with a line to sign.',
   },
   {
+    slug: 'work-order-electricians',
+    name: 'Work order for electricians',
+    summary: 'For the crew on the day: job address, work requested, scope, materials used, permit and inspection, labor hours, and the customer signing off when the work is done.',
+  },
+  {
     slug: 'change-order-concrete',
     name: 'Change order for concrete',
     summary: 'For a bigger slab, a thicker pour or a new finish: size, thickness, yardage, mix, rebar or mesh, excavation, the price change and both signatures.',
@@ -114,6 +119,11 @@ export default [
     slug: 'estimate-plumbers',
     name: 'Estimate for plumbers',
     summary: 'Fixtures, pipe material and size, drains and vents, water heater, sewer line, gas line and walls opened, line items and total, with a line to sign.',
+  },
+  {
+    slug: 'price-list-plumbers',
+    name: 'Price list for plumbers',
+    summary: 'Your flat-rate prices on one sheet: each service, its flat price, the labor and materials it includes, plus trip fee and after-hours rates.',
   },
   {
     slug: 'change-order-fencing',
