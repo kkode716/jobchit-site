@@ -44,6 +44,8 @@ Feature: Free templates
       | Change order for masonry      |
       | Change order for insulation   |
       | Change order for gutters      |
+      | Work order for electricians   |
+      | Price list for plumbers       |
 
   Scenario Outline: Open and print <name> without signing in
     Given I open "<path>"
@@ -91,3 +93,5 @@ Feature: Free templates
       | the drywall estimate              | /templates/estimate-drywall/          | Estimate for drywall          |
       | the windows and doors change order | /templates/change-order-windows-doors/ | Change order for windows and doors |
       | the windows and doors estimate | /templates/estimate-windows-doors/ | Estimate for windows and doors |
+      | the electrician work order     | /templates/work-order-electricians/ | Electrician work order template (free printable) |
+      | the plumbing price list        | /templates/price-list-plumbers/     | Plumbing price list template (free printable) |

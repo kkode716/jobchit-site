@@ -68,7 +68,7 @@ test('every template page has the email-only waitlist box under the download but
     assert.match(waitlist, /One email when it’s ready\. No spam, unsubscribe anytime\./);
     assert.equal(hidden(waitlist, 'source'), slug);
     assert.equal(hidden(waitlist, 'page'), `/templates/${slug}/`);
-    assert.equal(hidden(waitlist, 'trade') ?? '', slug.replace(/^(change-order|estimate)-?/, ''));
+    assert.equal(hidden(waitlist, 'trade') ?? '', slug.replace(/^(change-order|estimate|work-order|price-list)-?/, ''));
     assert.deepEqual([...waitlist.matchAll(/<input [^>]*type="(\w+)"/g)].map((m) => m[1]).filter((t) => t !== 'hidden'), ['email'], `${slug}: the waitlist box should ask for the email only`);
 
     const pack = box(html, 'formpack');

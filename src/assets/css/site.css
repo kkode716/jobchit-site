@@ -325,6 +325,7 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
 .items td { height: 30px; border-bottom: 1px solid var(--edge); }
 .items td + td, .items th + th { border-left: 1px solid var(--line); }
 .items__n { width: 15%; padding-left: 8px !important; }
+.items__w { width: 40%; }
 .sums { display: grid; gap: 8px; width: 280px; margin: 12px 0 0 auto; }
 .sums__row { display: grid; grid-template-columns: 1fr 140px; align-items: end; gap: 12px; }
 .sums__row .f__label { text-align: right; }
