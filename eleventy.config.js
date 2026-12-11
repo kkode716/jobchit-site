@@ -53,6 +53,12 @@ export default function (eleventyConfig) {
       acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() },
     })),
   }).replace(/</g, '\\u003c'));
+  // Puts html right after the first summary list of a state rules page, or before the article's end if it has none.
+  eleventyConfig.addFilter('afterSummary', (content, html) => {
+    const start = content.indexOf('<ul class="rule__summary">');
+    const at = start >= 0 ? content.indexOf('</ul>', start) + '</ul>'.length : content.lastIndexOf('<p class="rule-footer">');
+    return at > 0 ? content.slice(0, at) + '\n' + html + content.slice(at) : content + html;
+  });
   eleventyConfig.addCollection('stateRules', (api) => api.getFilteredByGlob('src/state-rules/*.njk'));
 }
 

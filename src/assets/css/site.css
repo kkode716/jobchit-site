@@ -285,6 +285,10 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
 .signup__small a, .signup__done a { color: var(--ink); font-weight: 600; }
 .signup__done { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--signed-bg); color: var(--ink); font-weight: 600; }
 .signup__done[hidden] { display: none; }
+.signup__next { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.signup__next[hidden], .signup__pending[hidden] { display: none; }
+.signup__pending { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--edge); border-radius: var(--radius-md); color: var(--ink); font-weight: 600; }
+.rule__body .signup { margin: 28px 0 32px; }
 .signup--done .signup__row { display: none; }
 .final .signup { margin: 32px auto 0; }
 .form-or { margin: 24px 0 0; color: var(--ink-2); }

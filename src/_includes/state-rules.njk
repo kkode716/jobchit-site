@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+{#- Layout for every /state-rules/<state>/ page: the inline waitlist box (email only, founding line) goes right after the
+    first summary list, or at the end of the article if a page has none (JOB-101). New state pages get it by using this layout. -#}
+{%- set signup = {
+  kind: "waitlist",
+  id: "state",
+  lead: "Write change orders on your phone and get them signed on the spot. Get early access to Jobchit.",
+  button: "Join the waitlist",
+  offer: site.founding,
+  small: "One email when it’s ready. No spam, unsubscribe anytime.",
+  done: "You’re on the list. Thanks.",
+  source: "state-" + page.fileSlug
+} %}
+{%- set box %}{% include "signup.njk" %}{% endset %}
+{{ content | afterSummary(box) | safe }}

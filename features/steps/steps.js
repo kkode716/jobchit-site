@@ -52,7 +52,7 @@ When('I choose {string} at the end of the template', async ({ ctx }, name) => {
 
 // One-field signup boxes (waitlist and form pack)
 
-const BOX = { 'in the hero': '.hero form.signup--waitlist', 'under the download buttons': '.tpl-actions ~ form.signup--waitlist', 'in the waitlist section': 'section#waitlist form.signup--waitlist', 'for the form pack': 'form.signup--formpack', 'under the calculator': '[data-calc="change"] ~ form.signup--waitlist' };
+const BOX = { 'in the hero': '.hero form.signup--waitlist', 'under the download buttons': '.tpl-actions ~ form.signup--waitlist', 'in the waitlist section': 'section#waitlist form.signup--waitlist', 'for the form pack': 'form.signup--formpack', 'under the calculator': '[data-calc="change"] ~ form.signup--waitlist', 'on the state page': '.rule__body form.signup--waitlist' };
 
 const joinWith = async (ctx, where, email) => {
   const box = ctx.page.locator(BOX[where]);
@@ -63,6 +63,27 @@ When('I join the waitlist with {string} under the download buttons', ({ ctx }, e
 When('I join the waitlist with {string} in the hero', ({ ctx }, email) => joinWith(ctx, 'in the hero', email));
 When('I join the waitlist with {string} in the waitlist section', ({ ctx }, email) => joinWith(ctx, 'in the waitlist section', email));
 When('I join the waitlist with {string} under the calculator', ({ ctx }, email) => joinWith(ctx, 'under the calculator', email));
+When('I join the waitlist with {string} on the state page', ({ ctx }, email) => joinWith(ctx, 'on the state page', email));
+
+When('I close the Tally form without sending it', async ({ ctx }) => {
+  await expect.poll(() => ctx.page.evaluate(() => Boolean(window.__tallyPopup))).toBe(true);
+  await ctx.page.evaluate(() => { const p = window.__tallyPopup; window.__tallyPopup = null; p.options.onClose(); });
+});
+
+Then('the box says I am not on the list yet', async ({ ctx }) => {
+  const line = ctx.page.locator('[data-signup-pending]:visible');
+  await expect(line).toHaveCount(1);
+  await expect(line).toContainText('You’re not on the list yet');
+  await expect(ctx.page.locator('[data-signup-done]:visible')).toHaveCount(0);
+});
+
+Then('the box no longer says I am not on the list yet', async ({ ctx }) => {
+  await expect(ctx.page.locator('[data-signup-pending]:visible')).toHaveCount(0);
+});
+
+When('I choose to finish joining', async ({ ctx }) => {
+  await ctx.page.locator('[data-signup-pending]:visible').getByRole('button', { name: 'Finish joining' }).click();
+});
 
 // Markup calculator
 

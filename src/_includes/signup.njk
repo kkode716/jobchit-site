@@ -1,5 +1,6 @@
 {#- One-field signup box (waitlist or form pack). Without JavaScript it opens the Tally form with the email filled in;
-    with it, the Tally form opens over the page (src/assets/js/signup.js). Set `signup` before including; `signup.id` keeps element ids unique when a page has two boxes of one kind. -#}
+    with it, the Tally form opens over the page (src/assets/js/signup.js). Joining takes a second press (Submit in Tally), so the box
+    says so up front and, if the form is closed unsent, says the person is not on the list yet and offers to reopen it (JOB-94). Set `signup` before including; `signup.id` keeps element ids unique when a page has two boxes of one kind. -#}
 {%- set sid = signup.id or signup.kind -%}
 <form class="signup signup--{{ signup.kind }}" action="https://tally.so/r/Nqr5NB" method="get" target="_blank" data-signup="{{ signup.kind }}" aria-labelledby="signup-{{ sid }}-lead">
   {%- if signup.heading %}
@@ -11,6 +12,7 @@
     <input class="signup__input" id="signup-{{ sid }}-email" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com">
     <button class="jc-btn jc-btn--primary" type="submit">{{ signup.button }}</button>
   </div>
+  <p class="signup__next" data-signup-next>{{ signup.next or "Next, a short form opens. You’re on the list once you press Submit there." }}</p>
   <input type="hidden" name="source" value="{{ signup.source }}">
   <input type="hidden" name="page" value="{{ page.url }}">
   {%- if signup.trade %}
@@ -23,6 +25,7 @@
   <p class="signup__small">{{ signup.small }}</p>
   {%- endif %}
   <p class="signup__done" data-signup-done hidden role="status">{{ signup.done | safe }}</p>
+  <p class="signup__pending" data-signup-pending hidden role="status">{{ signup.pending or "You’re not on the list yet: the short form wasn’t sent." }} <button class="jc-btn" type="button" data-signup-reopen>{{ signup.reopen or "Finish joining" }}</button></p>
   {%- if signup.noscript %}
   <noscript><p class="signup__small">{{ signup.noscript | safe }}</p></noscript>
   {%- endif %}

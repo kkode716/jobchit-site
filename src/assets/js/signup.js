@@ -92,14 +92,23 @@ export function initSignup() {
     const kind = form.dataset.signup;
     const email = form.querySelector('input[type="email"]');
     const done = form.querySelector('[data-signup-done]');
+    const pending = form.querySelector('[data-signup-pending]');
+    const next = form.querySelector('[data-signup-next]');
     if (seen) seen.observe(form);
     email.addEventListener('focus', () => track(`${kind}-focus`), { once: true });
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      track(`${kind}-submit`);
+    // Only Tally's own onSubmit counts as joined. Closing the form unsent says so and offers to reopen it.
+    let sent = false;
+    const finish = () => {
+      sent = true;
+      done.hidden = false;
+      if (pending) pending.hidden = true;
+      if (next) next.hidden = true;
+      form.classList.add('signup--done');
+    };
+    const open = () => {
       const fields = { ...Object.fromEntries(new FormData(form)), ...tags };
-      const finish = () => { done.hidden = false; form.classList.add('signup--done'); };
+      if (pending) pending.hidden = true;
       loadTally().then((Tally) => {
         openKind = kind;
         Tally.openPopup(FORM_ID, {
@@ -107,19 +116,36 @@ export function initSignup() {
           width: 560,
           hiddenFields: fields,
           onSubmit: finish,
-          onClose: () => { openKind = ''; },
+          onClose: () => {
+            openKind = '';
+            if (sent || !pending) return;
+            pending.hidden = false;
+            track(`${kind}-closed`);
+          },
         });
       }).catch(() => {
         // Tally is blocked or down: the pack is still theirs, and the form opens on Tally itself.
         const url = withParams(`https://tally.so/r/${FORM_ID}`, fields);
         if (kind === 'formpack') {
           finish();
-          const a = Object.assign(document.createElement('a'), { href: url, textContent: 'Finish joining the waitlist on Tally' });
-          done.append(' ', a, '.');
+          const lead = done.querySelector('[data-signup-lead]');
+          if (lead) lead.textContent = 'Here’s your pack.';
+          const a = Object.assign(document.createElement('a'), { href: url, textContent: 'Join the waitlist on Tally' });
+          done.append(' To get on the list too, ', a, '.');
         } else {
           location.assign(url);
         }
       });
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      track(`${kind}-submit`);
+      open();
+    });
+    form.querySelector('[data-signup-reopen]')?.addEventListener('click', () => {
+      track(`${kind}-reopen`);
+      open();
     });
   }
 }
