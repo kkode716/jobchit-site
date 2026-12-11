@@ -151,3 +151,46 @@ Feature: Join the waitlist
     Given JavaScript is off
     And I open "/"
     Then without JavaScript the hero box opens the Tally form itself
+
+  Scenario: Closing the Tally form unsent says you are not on the list yet and can reopen it
+    Given I open "/templates/change-order-roofing/"
+    When I join the waitlist with "pro@example.com" under the download buttons
+    And I close the Tally form without sending it
+    Then the box says I am not on the list yet
+    When I choose to finish joining
+    Then the Tally form opens over the page with:
+      | email  | pro@example.com      |
+      | source | change-order-roofing |
+    When Tally says the form was sent
+    Then the box says "You’re on the list. Thanks."
+    And the box no longer says I am not on the list yet
+
+  Scenario: Closing the form unsent is counted in GoatCounter
+    Given GoatCounter is counting
+    And I open "/"
+    When I join the waitlist with "pro@example.com" in the hero
+    And I close the Tally form without sending it
+    And I choose to finish joining
+    Then GoatCounter counted these events:
+      | waitlist-submit |
+      | waitlist-closed |
+      | waitlist-reopen |
+
+  Scenario Outline: State rules pages carry the waitlist box after the summary
+    Given I open "<path>?utm_source=coldemail&utm_medium=email&utm_campaign=state"
+    When I join the waitlist with "pro@example.com" on the state page
+    Then the Tally form opens over the page with:
+      | email        | pro@example.com |
+      | source       | <source>        |
+      | page         | <path>          |
+      | utm_source   | coldemail       |
+      | utm_medium   | email           |
+      | utm_campaign | state           |
+    When Tally says the form was sent
+    Then the box says "You’re on the list. Thanks."
+
+    Examples:
+      | path                      | source               |
+      | /state-rules/california/  | state-california     |
+      | /state-rules/new-york/    | state-new-york       |
+      | /state-rules/virginia/    | state-virginia       |
