@@ -19,11 +19,10 @@ sub: Put the change, cost and timing in one message so your customer can review 
   </blockquote>
   <h2 class="h2 h2--sm">Before you start the extra work</h2>
   <p>Check your contract and the rules that apply to your job. Don’t assume a text reply replaces a signed change order. Complete any required paperwork and keep the message and reply with the job records.</p>
-  {%- set tracking = "?utm_source=jobchit&amp;utm_medium=internal&amp;utm_campaign=change-order-by-text" %}
-  <p>Use the <a href="/templates/change-order-remodelers/{{ tracking | safe }}">printable change order form</a> to record the details and collect both signatures.</p>
+  <p>Use the <a href="/templates/change-order-remodelers/">printable change order form</a> to record the details and collect both signatures.</p>
   <ul class="tpl-related">
     {%- for rule in collections.stateRules | live %}
-    <li><a href="{{ rule.url }}{{ tracking | safe }}">{{ rule.data.state }} change order rules</a></li>
+    <li><a href="{{ rule.url }}">{{ rule.data.state }} change order rules</a></li>
     {%- endfor %}
   </ul>
 </article>
