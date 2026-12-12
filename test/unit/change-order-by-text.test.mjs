@@ -23,7 +23,7 @@ for (const [root, prefix] of [[SITE, '/'], [SITE_SUB, '/jobchit-site/']]) {
     }
     assert.match(html, /data-signup="waitlist"/);
     assert.match(html, /name="source" value="change-order-by-text"/);
-    assert.match(html, /data-signup-next>[^<]*Submit/);
+    assert.match(html, /data-signup-next(?:="")?>[^<]*Submit/);
     assert.ok(html.includes(site.founding));
   });
 }
