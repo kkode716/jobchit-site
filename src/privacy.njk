@@ -13,7 +13,7 @@ sub: What the waitlist collects, where it’s kept, and how to have it removed.
   <h2 class="h2 h2--sm">What we use it for</h2>
   <p>We use it to email you when Jobchit opens and to decide what to build first. We don’t sell it or share it with anyone else.</p>
   <h2 class="h2 h2--sm">The rest of the site</h2>
-  <p>The templates and other pages need no account and no email. This site sets no cookies of its own and runs no analytics.</p>
+  <p>The templates and other pages need no account and no email. This site sets no cookies of its own. {% if site.goatcounterCode %}We count page visits with GoatCounter, which sets no cookies either.{% else %}It runs no analytics.{% endif %}</p>
   <h2 class="h2 h2--sm">Having your entry removed</h2>
   <p>Email us at {% if site.contactEmail %}<a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>{% else %}[business email, added once TODO H5 is done]{% endif %} and we’ll delete your entry from the waitlist.</p>
 </div>
