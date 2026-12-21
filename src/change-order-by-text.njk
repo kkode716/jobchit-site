@@ -1,0 +1,40 @@
+---
+layout: base.njk
+hasEndCta: true
+title: "Change order approval by text | Jobchit"
+description: Copy a change order message for your customer. Show what changed, the price difference, the new contract total and any extra days.
+heading: Change order approval by text
+sub: Put the change, cost and timing in one message so your customer can review them together.
+---
+<article class="wrap sec sec--tight prose">
+  <h2 class="h2 h2--sm">Copy and paste this message</h2>
+  <p>Replace the details in brackets. Use the current contract total, including earlier changes. If the finish date stays the same, write “0 days added.”</p>
+  <blockquote class="jc-card">
+    <p>Hi [Sam], here’s change order [3] for [12 Oak Street].<br>
+    Change from the original plan — [paint the kitchen ceiling as well as the walls, including prep and two coats].<br>
+    Price change — [add $250 for labor and materials].<br>
+    New contract total — [$2,050, up from $1,800].<br>
+    Schedule — [1 day added, moving completion from April 8 to April 9].<br>
+    Reply YES to approve this change or let me know what you’d like to revise.</p>
+  </blockquote>
+  <h2 class="h2 h2--sm">Before you start the extra work</h2>
+  <p>Check your contract and the rules that apply to your job. Don’t assume a text reply replaces a signed change order. Complete any required paperwork and keep the message and reply with the job records.</p>
+  <p>Use the <a href="/templates/change-order-remodelers/">printable change order form</a> to record the details and collect both signatures.</p>
+  <ul class="tpl-related">
+    {%- for rule in collections.stateRules | live %}
+    <li><a href="{{ rule.url }}">{{ rule.data.state }} change order rules</a></li>
+    {%- endfor %}
+  </ul>
+</article>
+<div class="wrap" id="waitlist">
+  {%- set signup = {
+    kind: "waitlist",
+    lead: "Write change orders on your phone and get them signed on the spot. Get early access to Jobchit.",
+    button: "Join the waitlist",
+    offer: site.founding,
+    small: "One email when it’s ready. No spam, unsubscribe anytime.",
+    done: "You’re on the list. Thanks.",
+    source: page.fileSlug
+  } %}
+  {% include "signup.njk" %}
+</div>
