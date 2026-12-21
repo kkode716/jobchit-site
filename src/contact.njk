@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Contact | Jobchit
+description: Email the Jobchit team with questions about the free forms, the app or the waitlist.
+heading: Contact us
+sub: Questions about the free forms, the app or the waitlist? Email us and a person will answer.
+---
+<div class="wrap sec sec--tight prose">
+  <p>Email: {% if site.contactEmail %}<a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>{% else %}[business email, added once TODO H5 is done]{% endif %}</p>
+  <p>Looking for a form? The <a href="/templates/">free templates</a> need no account and no email.</p>
+</div>
+<div class="wrap" id="waitlist">
+  {%- set signup = {
+    kind: "waitlist",
+    lead: "Write change orders on your phone and get them signed on the spot. Get early access to Jobchit.",
+    button: "Join the waitlist",
+    offer: site.founding,
+    small: "One email when it’s ready. No spam, unsubscribe anytime.",
+    done: "You’re on the list. Thanks.",
+    source: page.fileSlug
+  } %}
+  {% include "signup.njk" %}
+</div>
