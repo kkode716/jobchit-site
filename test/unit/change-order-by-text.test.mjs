@@ -26,6 +26,9 @@ for (const [root, prefix] of [[SITE, '/'], [SITE_SUB, '/jobchit-site/']]) {
       assert.equal(link.search, '', path);
       assert.match(read(path + 'index.html', root), /<h1/);
     }
+    assert.match(html, /data-copy-message/);
+    assert.ok(html.includes(`href="${prefix}contact/"`), 'footer links to contact');
+    assert.ok(html.includes(`href="${prefix}change-order-by-text/"`), 'footer links to this guide');
     assert.match(html, /data-signup="waitlist"/);
     assert.match(html, /name="source" value="change-order-by-text"/);
     assert.match(html, /data-signup-next(?:="")?>[^<]*Submit/);
