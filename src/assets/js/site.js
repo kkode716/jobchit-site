@@ -44,6 +44,20 @@ if (lazyForm) {
   if (location.hash === '#waitlist') load();
 }
 
+// Change order by text: copy the sample message as plain text, one field per line.
+const copyButton = document.querySelector('[data-copy-message]');
+const message = document.querySelector('[data-message]');
+if (copyButton && message && navigator.clipboard) {
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', () => {
+    const text = [...message.querySelectorAll('p')].map((p) => p.textContent.trim()).join('\n');
+    navigator.clipboard.writeText(text).then(() => {
+      copyButton.textContent = 'Copied';
+      setTimeout(() => { copyButton.textContent = 'Copy message'; }, 2000);
+    }).catch(() => {});
+  });
+}
+
 // After a download, point to the waitlist instead of letting the visit end silently.
 for (const a of document.querySelectorAll('[data-download]')) {
   a.addEventListener('click', () => {

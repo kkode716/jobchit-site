@@ -7,13 +7,14 @@ sub: What the waitlist collects, where it’s kept, and how to have it removed.
 ---
 <div class="wrap sec sec--tight prose">
   <h2 class="h2 h2--sm">What we collect</h2>
-  <p>When you join the waitlist, you give us your email address, your trade, your state and your answers to two questions: which price fits you, and what you use for job changes now.</p>
+  <p>When you join the waitlist, you give us your email address, your trade, your state and your answers to two questions: which price fits you, and what you use for job changes now. The form also gets the page you joined from and any campaign tags in the link that brought you here (utm_source, utm_medium and utm_campaign).</p>
   <h2 class="h2 h2--sm">Where it’s kept</h2>
   <p>The waitlist form is run by Tally (tally.so), which stores your answers for us. Tally’s own privacy policy covers how it handles them.</p>
   <h2 class="h2 h2--sm">What we use it for</h2>
   <p>We use it to email you when Jobchit opens and to decide what to build first. We don’t sell it or share it with anyone else.</p>
   <h2 class="h2 h2--sm">The rest of the site</h2>
-  <p>The templates and other pages need no account and no email. This site sets no cookies of its own. {% if site.goatcounterCode %}We count page visits with GoatCounter, which sets no cookies either.{% else %}It runs no analytics.{% endif %}</p>
+  <p>The templates and other pages need no account and no email. This site sets no cookies of its own. {% if site.goatcounterCode %}We count page visits with GoatCounter, which sets no cookies either. With each count, GoatCounter gets the page address, the site you came from, your browser, your screen size and your IP address.</p>
+  <p>We count a few actions the same way: when a signup box is shown, clicked into, sent or closed, when someone clicks a waitlist link, and when someone prints or downloads a form.{% else %}It runs no analytics.{% endif %}</p>
   <h2 class="h2 h2--sm">Having your entry removed</h2>
   <p>Email us at {% if site.contactEmail %}<a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>{% else %}[business email, added once TODO H5 is done]{% endif %} and we’ll delete your entry from the waitlist.</p>
 </div>
