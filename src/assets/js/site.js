@@ -50,7 +50,8 @@ const message = document.querySelector('[data-message]');
 if (copyButton && message && navigator.clipboard) {
   copyButton.hidden = false;
   copyButton.addEventListener('click', () => {
-    const text = [...message.querySelectorAll('p')].map((p) => p.textContent.trim()).join('\n');
+    const text = [...message.querySelectorAll('p')].map((p) => p.textContent.trim()).join('\n')
+      .replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"'); // straight quotes keep the text in plain SMS encoding
     navigator.clipboard.writeText(text).then(() => {
       copyButton.textContent = 'Copied';
       setTimeout(() => { copyButton.textContent = 'Copy message'; }, 2000);
