@@ -24,6 +24,14 @@ test('every template page has the sheet foot, and change orders say when work st
   }
 });
 
+test('estimate forms with room on the page have one full-width line for what is not included', () => {
+  // The other estimate forms have more job fields, and this line would push their print sheet past one page.
+  for (const slug of ['estimate', ...TRADES.map((t) => `estimate-${t}`)]) {
+    const html = read(`templates/${slug}/index.html`);
+    assert.equal(html.split('<div class="f f--wide"><span class="f__label">Not included</span>').length, 2, slug);
+  }
+});
+
 test('every template PDF is one US Letter page', () => {
   for (const slug of SLUGS) {
     const pdf = readFileSync(join(SITE, 'templates', `${slug}.pdf`), 'latin1');
