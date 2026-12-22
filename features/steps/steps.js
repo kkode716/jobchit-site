@@ -259,6 +259,19 @@ Then('the header shows the {string} link inside the screen', async ({ ctx }, nam
   expect(await ctx.page.evaluate(() => document.documentElement.scrollWidth), 'page scrolls sideways').toBeLessThanOrEqual(360);
 });
 
+Then('the header links keep a gap between them on a {int}px screen', async ({ ctx }, width) => {
+  await ctx.page.setViewportSize({ width, height: 740 });
+  const boxes = await ctx.page.locator('.site-head .nav__links a:visible').evaluateAll((links) => links.map((a) => {
+    const r = a.getBoundingClientRect();
+    return { name: a.textContent.trim(), left: r.left, right: r.right };
+  }));
+  expect(boxes.length, 'header links on screen').toBeGreaterThanOrEqual(4);
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].left - boxes[i - 1].right, `${boxes[i - 1].name} touches ${boxes[i].name}`).toBeGreaterThanOrEqual(8);
+  }
+  expect(boxes.at(-1).right, 'cut off on the right').toBeLessThanOrEqual(width);
+});
+
 Then('the page ends with a waitlist link', async ({ ctx }) => {
   const last = ctx.page.locator('main > :last-child');
   const link = last.getByRole('link', { name: /waitlist|open it on tally/i }).first();

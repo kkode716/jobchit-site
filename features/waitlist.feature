@@ -125,6 +125,8 @@ Feature: Join the waitlist
     And I open "/"
     Then the header shows the "Calculator" link inside the screen
     And the header shows the "Templates" link inside the screen
+    And the header links keep a gap between them on a 320px screen
+    And the header links keep a gap between them on a 360px screen
 
   Scenario: The home page shows the email box and the founding offer on the first phone screen
     Given I am on a phone
