@@ -272,6 +272,26 @@ Then('the header links keep a gap between them on a {int}px screen', async ({ ct
   expect(boxes.at(-1).right, 'cut off on the right').toBeLessThanOrEqual(width);
 });
 
+Then('every header link is one line and easy to tap on a {int}px screen', async ({ ctx }, width) => {
+  await ctx.page.setViewportSize({ width, height: 900 });
+  const links = await ctx.page.locator('.site-head .nav__links a:visible').evaluateAll((all) => all.map((a) => {
+    const range = document.createRange();
+    range.selectNodeContents(a);
+    const r = a.getBoundingClientRect();
+    return { name: a.textContent.trim(), height: r.height, right: r.right, lines: new Set([...range.getClientRects()].map((b) => Math.round(b.top))).size };
+  }));
+  expect(links.length, 'header links on screen').toBeGreaterThanOrEqual(4);
+  for (const l of links) {
+    expect(l.height, `${l.name} is too small to tap`).toBeGreaterThanOrEqual(44);
+    expect(l.lines, `${l.name} wraps`).toBe(1);
+    expect(l.right, `${l.name} is cut off`).toBeLessThanOrEqual(width);
+  }
+});
+
+Then('the {string} header link is marked {string}', async ({ ctx }, name, value) => {
+  await expect(ctx.page.locator('.site-head').getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', value);
+});
+
 Then('the page ends with a waitlist link', async ({ ctx }) => {
   const last = ctx.page.locator('main > :last-child');
   const link = last.getByRole('link', { name: /waitlist|open it on tally/i }).first();

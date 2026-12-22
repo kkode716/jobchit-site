@@ -118,7 +118,7 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
 .logo__sig { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .logo--sm { font-size: 18px; margin-right: 8px; }
 .nav__links { display: flex; gap: 40px; font-size: 18px; }
-.nav__links a { color: var(--ink-2); text-decoration: none; }
+.nav__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
 .nav__links a:hover, .nav__links a[aria-current] { color: var(--ink); }
 .nav__links a[aria-current] { font-weight: 600; }
 .nav__right { display: flex; align-items: center; gap: 28px; font-size: 18px; }
@@ -396,13 +396,15 @@ a.jc-btn--primary, .jc-btn--primary { background: var(--accent); color: var(--on
 @media screen and (max-width: 1000px) {
   .nav { flex-wrap: wrap; gap: 0 16px; height: auto; padding-top: 8px; padding-bottom: 4px; }
   .nav__links { order: 3; width: 100%; gap: 32px; font-size: 16px; }
-  .nav__links a { display: inline-flex; align-items: center; min-height: 44px; }
   .nav__cta { padding: 0 12px; font-size: 14px; }
   .nav__opt { display: none; }
 }
+/* All five links only just fit at 561px, so "How it works" leaves the row a little earlier. */
+@media screen and (max-width: 640px) {
+  .nav__links a[href$="#how"] { display: none; }
+}
 @media screen and (max-width: 560px) {
   .nav__links { justify-content: space-between; gap: 0; font-size: 15px; }
-  .nav__links a[href$="#how"] { display: none; }
 }
 /* The smallest phones: at 15px the four links touch each other. */
 @media screen and (max-width: 359px) {
