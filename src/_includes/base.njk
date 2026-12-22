@@ -52,10 +52,10 @@
     <nav class="nav__links" aria-label="Main">
       <a href="/#how">How it works</a>
       <a href="/pricing/"{% if page.url == "/pricing/" %} aria-current="page"{% endif %}>Pricing</a>
-      <a href="/templates/"{% if page.url.startsWith("/templates/") %} aria-current="page"{% endif %}>Templates</a>
+      <a href="/templates/"{% if page.url.startsWith("/templates/") %} aria-current="{{ "page" if page.url == "/templates/" else "true" }}"{% endif %}>Templates</a>
       <a href="/tools/markup-calculator/"{% if page.url.startsWith("/tools/") %} aria-current="page"{% endif %}>Calculator</a>
       {%- if liveRules.length %}
-      <a href="{{ liveRules[0].url }}"{% if page.url.startsWith("/state-rules/") %} aria-current="page"{% endif %}>State rules</a>
+      <a href="{{ liveRules[0].url }}"{% if page.url.startsWith("/state-rules/") %} aria-current="{{ "page" if page.url == liveRules[0].url else "true" }}"{% endif %}>State rules</a>
       {%- endif %}
     </nav>
     <div class="nav__right">

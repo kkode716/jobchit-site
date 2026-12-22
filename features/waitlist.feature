@@ -125,6 +125,19 @@ Feature: Join the waitlist
     And I open "/"
     Then the header shows the "Calculator" link inside the screen
     And the header shows the "Templates" link inside the screen
+    And the header links keep a gap between them on a 320px screen
+    And the header links keep a gap between them on a 360px screen
+    And every header link is one line and easy to tap on a 561px screen
+    And every header link is one line and easy to tap on a 641px screen
+    And every header link is one line and easy to tap on a 1280px screen
+
+  Scenario: The header names the current page only when the link leads to it
+    When I open "/state-rules/california/"
+    Then the "State rules" header link is marked "page"
+    When I open "/state-rules/new-york/"
+    Then the "State rules" header link is marked "true"
+    When I open "/templates/change-order-gutters/"
+    Then the "Templates" header link is marked "true"
 
   Scenario: The home page shows the email box and the founding offer on the first phone screen
     Given I am on a phone
