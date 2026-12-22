@@ -120,6 +120,12 @@ Feature: Join the waitlist
       | waitlist-focus |
       | pdf-download   |
 
+  Scenario: The phone header shows the calculator link
+    Given I am on a phone
+    And I open "/"
+    Then the header shows the "Calculator" link inside the screen
+    And the header shows the "Templates" link inside the screen
+
   Scenario: The home page shows the email box and the founding offer on the first phone screen
     Given I am on a phone
     And I open "/"

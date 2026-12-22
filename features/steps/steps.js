@@ -249,6 +249,16 @@ Then('the header has a waitlist link', async ({ ctx }) => {
   await expect(link).toHaveAttribute('href', WAITLIST_HREF);
 });
 
+Then('the header shows the {string} link inside the screen', async ({ ctx }, name) => {
+  await ctx.page.setViewportSize({ width: 360, height: 740 });
+  const link = ctx.page.locator('.site-head').getByRole('link', { name, exact: true });
+  await expect(link).toBeVisible();
+  const r = await link.boundingBox();
+  expect(r.x, 'cut off on the left').toBeGreaterThanOrEqual(0);
+  expect(r.x + r.width, 'cut off on the right').toBeLessThanOrEqual(360);
+  expect(await ctx.page.evaluate(() => document.documentElement.scrollWidth), 'page scrolls sideways').toBeLessThanOrEqual(360);
+});
+
 Then('the page ends with a waitlist link', async ({ ctx }) => {
   const last = ctx.page.locator('main > :last-child');
   const link = last.getByRole('link', { name: /waitlist|open it on tally/i }).first();
