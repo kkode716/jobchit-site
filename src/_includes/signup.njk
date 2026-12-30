@@ -1,4 +1,4 @@
-{#- One-field signup box (waitlist or form pack). Without JavaScript it opens the Tally form with the email filled in;
+{#- One-field signup box (waitlist or form pack). Without JavaScript it opens Tally directly for email entry;
     with it, the Tally form opens over the page (src/assets/js/signup.js). Joining takes a second press (Submit in Tally), so the box
     says so up front and, if the form is closed unsent, says the person is not on the list yet and offers to reopen it (JOB-94). Set `signup` before including; `signup.id` keeps element ids unique when a page has two boxes of one kind. -#}
 {%- set sid = signup.id or signup.kind -%}
@@ -8,8 +8,8 @@
   {%- endif %}
   <p class="signup__lead" id="signup-{{ sid }}-lead">{{ signup.lead }}</p>
   <div class="signup__row">
-    <label class="jc-sr" for="signup-{{ sid }}-email">Email</label>
-    <input class="signup__input" id="signup-{{ sid }}-email" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com">
+    <label class="jc-sr" hidden for="signup-{{ sid }}-email">Email</label>
+    <input class="signup__input" id="signup-{{ sid }}-email" type="email" hidden disabled required autocomplete="email" placeholder="you@yourcompany.com">
     <button class="jc-btn jc-btn--primary" type="submit">{{ signup.button }}</button>
   </div>
   <p class="signup__next" data-signup-next>{{ signup.next or "Next, a short form opens. You’re on the list once you press Submit there." }}</p>

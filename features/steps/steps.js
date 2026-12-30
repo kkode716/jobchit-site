@@ -138,7 +138,11 @@ Then('without JavaScript the box opens the Tally form itself', async ({ ctx }) =
   const box = ctx.page.locator(BOX['under the download buttons']);
   await expect(box).toHaveAttribute('action', 'https://tally.so/r/Nqr5NB');
   await expect(box).toHaveAttribute('method', 'get');
-  await expect(box.locator('input[type="email"]')).toHaveAttribute('name', 'email');
+  const email = box.locator('input[type="email"]');
+  await expect(email).toBeDisabled();
+  await expect(email).toBeHidden();
+  await expect(email).not.toHaveAttribute('name');
+  await expect(box.locator('label')).toBeHidden();
   await expect(box.locator('input[name="source"]')).toHaveAttribute('value', /\S/);
 });
 
@@ -171,7 +175,11 @@ Then('the founding-member line is on the first screen', async ({ ctx }) => {
 Then('without JavaScript the hero box opens the Tally form itself', async ({ ctx }) => {
   const box = ctx.page.locator(BOX['in the hero']);
   await expect(box).toHaveAttribute('action', 'https://tally.so/r/Nqr5NB');
-  await expect(box.locator('input[type="email"]')).toHaveAttribute('name', 'email');
+  const email = box.locator('input[type="email"]');
+  await expect(email).toBeDisabled();
+  await expect(email).toBeHidden();
+  await expect(email).not.toHaveAttribute('name');
+  await expect(box.locator('label')).toBeHidden();
   await expect(box.locator('input[name="source"]')).toHaveAttribute('value', 'home-hero');
 });
 
