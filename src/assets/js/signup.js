@@ -1,5 +1,5 @@
 // Waitlist and form-pack signup boxes, GoatCounter events and UTM passthrough into the Tally form.
-// Without this file the boxes still work: they open the Tally form in a new tab with the email filled in.
+// Without this file the boxes still work: they open the Tally form in a new tab for email entry.
 
 export const FORM_ID = 'Nqr5NB';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
@@ -107,7 +107,7 @@ export function initSignup() {
       form.classList.add('signup--done');
     };
     const open = () => {
-      const fields = { ...Object.fromEntries(new FormData(form)), ...tags };
+      const fields = { ...Object.fromEntries(new FormData(form)), ...tags, email: email.value };
       if (pending) pending.hidden = true;
       loadTally().then((Tally) => {
         openKind = kind;
@@ -125,7 +125,14 @@ export function initSignup() {
         });
       }).catch(() => {
         // Tally is blocked or down: the pack is still theirs, and the form opens on Tally itself.
-        const url = withParams(`https://tally.so/r/${FORM_ID}`, fields);
+        // Only attribution belongs in a URL. Keep the email in the popup payload.
+        const attribution = {};
+        const submittedEmail = fields.email.toLowerCase();
+        for (const key of ['source', 'page', 'trade', ...UTM_KEYS]) {
+          const value = fields[key];
+          if (typeof value === 'string' && value && !value.toLowerCase().includes(submittedEmail)) attribution[key] = value;
+        }
+        const url = withParams(`https://tally.so/r/${FORM_ID}`, attribution);
         if (kind === 'formpack') {
           finish();
           const lead = done.querySelector('[data-signup-lead]');
@@ -143,6 +150,10 @@ export function initSignup() {
       track(`${kind}-submit`);
       open();
     });
+    // The unnamed input stays out of native GETs even if submit handlers are bypassed.
+    email.disabled = false;
+    email.hidden = false;
+    email.labels[0].hidden = false;
     form.querySelector('[data-signup-reopen]')?.addEventListener('click', () => {
       track(`${kind}-reopen`);
       open();
