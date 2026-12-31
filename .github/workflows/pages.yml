@@ -1,37 +1,62 @@
-# Deploys to GitHub Pages. Manual trigger only, so nothing goes live without the founder (D19).
+# Publish the exact successful main push, or a manually selected release.
 # A publish build (PUBLISH=1) leaves out draft pages.
 name: Deploy to Pages
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       site_url:
-        description: Site origin, no path (https://<user>.github.io, later https://jobchit.com)
+        description: Site origin, no path
+        default: https://jobchit.com
         required: true
       path_prefix:
         description: Path the site lives under (/jobchit-site/ on github.io, / on a custom domain)
         required: true
-        default: /jobchit-site/
+        default: /
 permissions:
   contents: read
-  pages: write
-  id-token: write
+# Unrelated completions must not replace a pending Pages release.
 concurrency:
-  group: pages
+  group: >-
+    ${{ (github.event_name == 'workflow_dispatch' ||
+        (github.event.workflow_run.event == 'push' &&
+         github.event.workflow_run.head_branch == 'main' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         github.event.workflow_run.head_sha == github.sha &&
+         github.event.workflow_run.conclusion == 'success')) && 'pages' || github.run_id }}
   cancel-in-progress: false
 # Build and deploy are separate jobs (GitHub's own Pages pattern). In one job, deploy-pages
 # looked up the artifact a fraction of a second after upload and often found none
 # ("No artifacts named github-pages"): runs 44931428798, 44944188062, 46009304858, 46009492701.
 jobs:
   build:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_sha == github.sha &&
+       github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      publish: ${{ steps.release.outputs.publish }}
     env:
       PUBLISH: '1'
-      SITE_URL: ${{ inputs.site_url }}
-      PATH_PREFIX: ${{ inputs.path_prefix }}
+      SITE_URL: ${{ inputs.site_url || 'https://jobchit.com' }}
+      PATH_PREFIX: ${{ inputs.path_prefix || '/' }}
       CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
       GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
@@ -52,12 +77,39 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+      - name: Check current main and previous releases under the Pages lock
+        if: github.event_name == 'workflow_run'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [ "$main" != "$GITHUB_SHA" ]; then
+            echo "Skipping superseded main commit"
+            exit 0
+          fi
+          # Include manual deployments and reruns. Ignore pending or failed attempts.
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&sha=$GITHUB_SHA&per_page=100" --jq '.[].id')
+          for deployment in $previous; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '.[0].state')
+            if [ "$state" = success ]; then
+              echo "Already published by deployment $deployment"
+              exit 0
+            fi
+          done
+          echo "publish=true" >> "$GITHUB_OUTPUT"
   deploy:
     needs: build
+    if: github.event_name == 'workflow_dispatch' || needs.build.outputs.publish == 'true'
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Publish Pages
+        id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
