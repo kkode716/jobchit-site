@@ -120,6 +120,16 @@ Feature: Join the waitlist
       | waitlist-focus |
       | pdf-download   |
 
+  Scenario: The optional template button is counted separately from a submitted form
+    Given GoatCounter is counting
+    And I open "/templates/change-order-roofing/"
+    When I join the waitlist with "pro@example.com" under the download buttons
+    And I close the Tally form without sending it
+    Then GoatCounter counted these events:
+      | template-cta-click |
+      | waitlist-submit    |
+      | waitlist-closed    |
+
   Scenario: The phone header shows the calculator link
     Given I am on a phone
     And I open "/"

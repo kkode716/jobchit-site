@@ -67,6 +67,7 @@ export function initSignup() {
     if (!el) return;
     if (el.matches('[data-print]')) track('print');
     else if (el.matches('[data-download]')) track('pdf-download');
+    else if (el.matches('.tpl-page form[data-signup="waitlist"] button[type="submit"]')) track('template-cta-click');
     else if (el.matches('[data-pack-download]')) track('formpack-download');
     else if (el.tagName === 'A' && (/#waitlist$/.test(el.getAttribute('href') || '') || el.href.startsWith(`https://tally.so/r/${FORM_ID}`))) track('waitlist-click');
   });

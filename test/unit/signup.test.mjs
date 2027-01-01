@@ -62,7 +62,9 @@ test('every template page has the email-only waitlist box under the download but
     assert.ok(waitlist, `${slug}: no waitlist box`);
     assert.ok(html.indexOf(waitlist) > actions && html.indexOf(waitlist) < html.indexOf('<div class="sheet">'), `${slug}: the waitlist box is not under the download buttons`);
     assert.match(waitlist, /action="https:\/\/tally\.so\/r\/Nqr5NB" method="get"/);
-    assert.match(waitlist, /Want this as a phone form your customer signs\? Get early access\./);
+    assert.match(waitlist, /Want to create and send change orders from your phone when Jobchit launches\?/);
+    assert.equal(html.match(/data-signup="waitlist"/g)?.length, 1, slug);
+    assert.doesNotMatch(waitlist, /name="email"/);
     assert.match(waitlist, /placeholder="you@yourcompany\.com"/);
     assert.match(waitlist, />Join the waitlist<\/button>/);
     assert.match(waitlist, /One email when it’s ready\. No spam, unsubscribe anytime\./);
