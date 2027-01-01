@@ -310,7 +310,7 @@ Then('the page ends with a waitlist link', async ({ ctx }) => {
 Then('the waitlist box sits right under the download buttons', async ({ ctx }) => {
   const box = ctx.page.locator('.tpl-actions + .tpl-cta + form.signup--waitlist');
   await expect(box).toBeVisible();
-  await expect(box.getByText('Want this as a phone form your customer signs? Get early access.')).toBeVisible();
+  await expect(box.getByText('Want to create and send change orders from your phone when Jobchit launches?')).toBeVisible();
   await expect(box.getByRole('button', { name: 'Join the waitlist' })).toBeVisible();
 });
 
